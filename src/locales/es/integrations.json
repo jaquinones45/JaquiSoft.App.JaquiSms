@@ -1,0 +1,316 @@
+{
+  "eyebrow": "Integraciones",
+  "title": "Integra JaquiSMS en tu producto",
+  "subtitle": "JaquiLead es la integración del ecosistema verificada. Los demás ejemplos muestran cómo consumir la API REST; no son SDK oficiales.",
+  "badges": {
+    "official": "Integración del ecosistema",
+    "example": "Ejemplo de integración",
+    "generic": "API REST genérica"
+  },
+  "cards": {
+    "jaquilead": {
+      "title": "JaquiLead",
+      "description": "Conecta la captación de leads de JaquiLead con el gateway JaquiSMS mediante su asistente de conexiones.",
+      "cta": "Ver integración"
+    },
+    "nodejs": {
+      "title": "Node.js",
+      "description": "Envío con fetch y verificación de firmas de webhook.",
+      "cta": "Ver ejemplo"
+    },
+    "nestjs": {
+      "title": "NestJS",
+      "description": "Servicio inyectable con manejo de errores problem+json.",
+      "cta": "Ver ejemplo"
+    },
+    "python": {
+      "title": "Python",
+      "description": "Envío y consulta de estado con requests.",
+      "cta": "Ver ejemplo"
+    },
+    "php": {
+      "title": "PHP",
+      "description": "Ejemplo con cURL y respuesta 202.",
+      "cta": "Ver documentación"
+    },
+    "rest": {
+      "title": "REST API",
+      "description": "Cualquier plataforma capaz de firmar peticiones HTTPS.",
+      "cta": "Leer la API"
+    }
+  },
+  "pages": {
+    "jaquilead": {
+      "title": "Integración con JaquiLead",
+      "description": "JaquiLead incorpora un asistente para conectar una cuenta de JaquiSMS Gateway y enviar SMS desde campañas y automatizaciones.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "success",
+          "title": "Integración del ecosistema JaquiSoft",
+          "text": "La conexión se configura desde JaquiLead con credenciales de JaquiSMS. La verificación real requiere un dispositivo Android conectado y credenciales válidas del operador."
+        },
+        {
+          "type": "h2",
+          "text": "Cómo conectar"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Crea una API Key en la app JaquiSMS con los scopes sms:send, sms:read y usage:read, autorizada para tu dispositivo.",
+            "En JaquiLead abre Canales → Conexiones JaquiSMS → Nueva conexión.",
+            "Importa el JSON de credenciales o completa la URL base, la API Key y el deviceId (jqs_dev_...).",
+            "Guarda la conexión y pulsa Validar. JaquiLead consulta /integrations/verify o /integrations/validate según haya dispositivo.",
+            "Selecciona el dispositivo y la SIM detectados.",
+            "Activa la conexión; el canal SMS queda disponible para campañas y automatizaciones.",
+            "Opcional: copia la URL de webhook de JaquiLead, regístrala en JaquiSMS y guarda el secreto jqs_whsec_... que se muestra una sola vez.",
+            "Envía un SMS de prueba con confirmación explícita. Consume saldo del operador y requiere un dispositivo real conectado."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Qué obtiene JaquiLead"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Validación de credenciales y descubrimiento de dispositivos y SIM.",
+            "Estado de la conexión y errores legibles.",
+            "Historial paginado con línea de tiempo real de cada mensaje.",
+            "Consumo de segmentos de la cuenta.",
+            "Recepción de webhooks firmados para actualizar estados."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Requisitos del servidor JaquiLead",
+          "text": "El host de JaquiSMS debe estar en JAQUISMS_ALLOWED_HOSTS y las variables JAQUISMS_* deben estar configuradas. Sin un dispositivo Android conectado, la validación con dispositivo falla aunque la API Key sea correcta."
+        },
+        {
+          "type": "h2",
+          "text": "Buena práctica"
+        },
+        {
+          "type": "p",
+          "text": "Usa una API Key exclusiva para JaquiLead y limita sus dispositivos autorizados. Si la conexión se compromete, revoca la clave en JaquiSMS y crea otra en JaquiLead."
+        }
+      ]
+    },
+    "nodejs": {
+      "title": "Integración con Node.js",
+      "description": "Ejemplo de envío con fetch y verificación de webhooks firmados.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "Ejemplo, no SDK oficial",
+          "text": "No existe un paquete oficial de JaquiSMS para Node.js. El ejemplo usa la API REST documentada."
+        },
+        {
+          "type": "h2",
+          "text": "Enviar un SMS"
+        },
+        {
+          "type": "code",
+          "lang": "ts",
+          "lines": [
+            "const API_BASE = 'https://api.jaquisms.jaquisoft.com/api/v1';",
+            "",
+            "export async function sendSms(input: {",
+            "  phoneNumber: string;",
+            "  message: string;",
+            "  externalId: string;",
+            "}) {",
+            "  const response = await fetch(`${API_BASE}/sms/send`, {",
+            "    method: 'POST',",
+            "    headers: {",
+            "      'X-API-Key': process.env.JAQUISMS_API_KEY!,",
+            "      'Idempotency-Key': input.externalId,",
+            "      'Content-Type': 'application/json',",
+            "    },",
+            "    body: JSON.stringify({",
+            "      deviceId: process.env.JAQUISMS_DEVICE_ID,",
+            "      phoneNumber: input.phoneNumber,",
+            "      message: input.message,",
+            "      externalId: input.externalId,",
+            "    }),",
+            "  });",
+            "",
+            "  if (response.status !== 202) {",
+            "    const problem = await response.json();",
+            "    throw new Error(`JaquiSMS ${response.status}: ${problem.code}`);",
+            "  }",
+            "",
+            "  return response.json();",
+            "}"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Verificar un webhook (Express)"
+        },
+        {
+          "type": "code",
+          "lang": "ts",
+          "lines": [
+            "import express from 'express';",
+            "import { createHmac, timingSafeEqual } from 'node:crypto';",
+            "",
+            "const app = express();",
+            "",
+            "app.post('/webhooks/jaquisms', express.raw({ type: 'application/json' }), (req, res) => {",
+            "  const signature = String(req.header('X-JaquiSMS-Signature') ?? '');",
+            "  const timestamp = String(req.header('X-JaquiSMS-Timestamp') ?? '');",
+            "  const eventId = String(req.header('X-JaquiSMS-Event-Id') ?? '');",
+            "  const deliveryId = String(req.header('X-JaquiSMS-Delivery-Id') ?? '');",
+            "  const rawBody = req.body.toString('utf8');",
+            "",
+            "  const expected = 'v1=' + createHmac('sha256', process.env.JAQUISMS_WEBHOOK_SECRET!)",
+            "    .update(`${timestamp}.${eventId}.${deliveryId}.${rawBody}`)",
+            "    .digest('hex');",
+            "",
+            "  const ok = Buffer.byteLength(expected) === Buffer.byteLength(signature)",
+            "    && timingSafeEqual(Buffer.from(expected), Buffer.from(signature));",
+            "",
+            "  if (!ok) return res.status(401).end();",
+            "",
+            "  const event = JSON.parse(rawBody);",
+            "  // Deduplica por eventId antes de aplicar el estado.",
+            "  res.status(204).end();",
+            "});"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Cuerpo crudo",
+          "text": "Con Express, usa express.raw para esta ruta. express.json reescribe el cuerpo y rompe la firma."
+        }
+      ]
+    },
+    "nestjs": {
+      "title": "Integración con NestJS",
+      "description": "Un servicio inyectable y un controlador que consumen la API v1.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "Ejemplo, no SDK oficial",
+          "text": "El código usa @nestjs/axios y la API REST documentada."
+        },
+        {
+          "type": "code",
+          "lang": "ts",
+          "title": "jaquisms.service.ts",
+          "lines": [
+            "import { HttpService } from '@nestjs/axios';",
+            "import { Injectable, Logger } from '@nestjs/common';",
+            "import { ConfigService } from '@nestjs/config';",
+            "import { AxiosError } from 'axios';",
+            "import { firstValueFrom } from 'rxjs';",
+            "",
+            "@Injectable()",
+            "export class JaquiSmsService {",
+            "  private readonly logger = new Logger(JaquiSmsService.name);",
+            "",
+            "  constructor(",
+            "    private readonly http: HttpService,",
+            "    private readonly config: ConfigService,",
+            "  ) {}",
+            "",
+            "  async send(input: { phoneNumber: string; message: string; externalId: string }) {",
+            "    try {",
+            "      const { data } = await firstValueFrom(",
+            "        this.http.post(",
+            "          `${this.config.getOrThrow('JAQUISMS_BASE_URL')}/sms/send`,",
+            "          {",
+            "            deviceId: this.config.getOrThrow('JAQUISMS_DEVICE_ID'),",
+            "            phoneNumber: input.phoneNumber,",
+            "            message: input.message,",
+            "            externalId: input.externalId,",
+            "          },",
+            "          {",
+            "            headers: {",
+            "              'X-API-Key': this.config.getOrThrow('JAQUISMS_API_KEY'),",
+            "              'Idempotency-Key': input.externalId,",
+            "            },",
+            "          },",
+            "        ),",
+            "      );",
+            "      return data;",
+            "    } catch (error) {",
+            "      const problem = (error as AxiosError).response?.data as { code?: string } | undefined;",
+            "      this.logger.error(`JaquiSMS error: ${problem?.code ?? 'unknown'}`);",
+            "      throw error;",
+            "    }",
+            "  }",
+            "}"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "No reenvíes a ciegas",
+          "text": "Solo 429, 503 y fallos de red son reintentables. Traduce problem.code a tu propio dominio y no reintentes errores 4xx."
+        }
+      ]
+    },
+    "python": {
+      "title": "Integración con Python",
+      "description": "Envío de un SMS y consulta del estado con requests.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "Ejemplo, no SDK oficial",
+          "text": "Usa la librería estándar requests contra la API REST documentada."
+        },
+        {
+          "type": "code",
+          "lang": "python",
+          "lines": [
+            "import os",
+            "import time",
+            "import requests",
+            "",
+            "BASE = \"https://api.jaquisms.jaquisoft.com/api/v1\"",
+            "HEADERS = {\"X-API-Key\": os.environ[\"JAQUISMS_API_KEY\"]}",
+            "",
+            "response = requests.post(",
+            "    f\"{BASE}/sms/send\",",
+            "    headers={**HEADERS, \"Idempotency-Key\": \"order-1042\"},",
+            "    json={",
+            "        \"deviceId\": os.environ[\"JAQUISMS_DEVICE_ID\"],",
+            "        \"phoneNumber\": \"+573001234567\",",
+            "        \"message\": \"Tu pedido fue confirmado.\",",
+            "        \"externalId\": \"order-1042\",",
+            "    },",
+            "    timeout=10,",
+            ")",
+            "",
+            "if response.status_code != 202:",
+            "    raise RuntimeError(response.json().get(\"code\"))",
+            "",
+            "message_id = response.json()[\"messageId\"]",
+            "",
+            "for _ in range(10):",
+            "    status = requests.get(f\"{BASE}/sms/{message_id}\", headers=HEADERS, timeout=10)",
+            "    status.raise_for_status()",
+            "    current = status.json()[\"status\"]",
+            "    if current in {\"DELIVERED\", \"FAILED\", \"EXPIRED\", \"UNKNOWN\"}:",
+            "        break",
+            "    time.sleep(3)",
+            "",
+            "print(current)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "En producción, prefiere webhooks a la consulta periódica. El polling consume rate limit y no garantiza conocer el estado final."
+        }
+      ]
+    }
+  }
+}

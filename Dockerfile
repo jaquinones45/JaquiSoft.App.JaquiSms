@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1
+
+FROM node:24-alpine AS build
+RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY . .
+
+ARG VITE_APP_NAME=
+ARG VITE_APP_URL=
+ARG VITE_API_BASE_URL=
+ARG VITE_RELEASE_MANIFEST_URL=
+ARG VITE_RELEASE_HISTORY_URL=
+ARG VITE_DOWNLOAD_ALLOWED_HOSTS=
+ARG VITE_JAQUILEAD_URL=
+ARG VITE_COMPANY_URL=
+ARG VITE_DEFAULT_LOCALE=
+ARG VITE_ANALYTICS_ENABLED=
+ENV VITE_APP_NAME=$VITE_APP_NAME \
+    VITE_APP_URL=$VITE_APP_URL \
+    VITE_API_BASE_URL=$VITE_API_BASE_URL \
+    VITE_RELEASE_MANIFEST_URL=$VITE_RELEASE_MANIFEST_URL \
+    VITE_RELEASE_HISTORY_URL=$VITE_RELEASE_HISTORY_URL \
+    VITE_DOWNLOAD_ALLOWED_HOSTS=$VITE_DOWNLOAD_ALLOWED_HOSTS \
+    VITE_JAQUILEAD_URL=$VITE_JAQUILEAD_URL \
+    VITE_COMPANY_URL=$VITE_COMPANY_URL \
+    VITE_DEFAULT_LOCALE=$VITE_DEFAULT_LOCALE \
+    VITE_ANALYTICS_ENABLED=$VITE_ANALYTICS_ENABLED
+
+RUN pnpm build
+
+FROM nginxinc/nginx-unprivileged:1.29-alpine AS runtime
+USER 101
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1

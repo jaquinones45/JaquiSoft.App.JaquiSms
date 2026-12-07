@@ -1,0 +1,8 @@
+{
+  "code": "404",
+  "title": "Esta página no existe",
+  "text": "El enlace puede estar roto o la página se movió. Vuelve al inicio o consulta la documentación.",
+  "home": "Volver al inicio",
+  "docs": "Ir a la documentación",
+  "download": "Ir a descargas"
+}

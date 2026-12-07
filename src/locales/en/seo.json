@@ -1,0 +1,90 @@
+{
+  "home": {
+    "title": "JaquiSMS Gateway — Turn your Android phone into an SMS gateway",
+    "description": "Send SMS from your applications with your own SIM card through a secure REST API. Android SMS gateway with API keys, webhooks and history."
+  },
+  "download": {
+    "title": "Download JaquiSMS for Android",
+    "description": "Download the official JaquiSMS Gateway APK, verify its SHA-256 checksum and review requirements and installation steps."
+  },
+  "releases": {
+    "title": "JaquiSMS release history",
+    "description": "Browse published JaquiSMS Gateway versions, release notes, requirements, checksums and distribution status."
+  },
+  "docs": {
+    "title": "JaquiSMS API documentation",
+    "description": "Guides for authentication, sending SMS, statuses, webhooks, errors and limits of the JaquiSMS public API v1."
+  },
+  "docsGettingStarted": {
+    "title": "Getting started with JaquiSMS — Documentation",
+    "description": "Register your device, create an API key and send your first SMS with the JaquiSMS v1 API."
+  },
+  "docsAuthentication": {
+    "title": "API authentication — JaquiSMS documentation",
+    "description": "API keys, scopes, key states and security best practices for the v1 API."
+  },
+  "docsSendSms": {
+    "title": "Send SMS — JaquiSMS documentation",
+    "description": "POST /sms/send contract: fields, 202 response, idempotency and message expiration."
+  },
+  "docsMessageStatus": {
+    "title": "Message status and history — Documentation",
+    "description": "Message states, event timeline, cursor pagination and cancellation."
+  },
+  "docsWebhooks": {
+    "title": "Signed webhooks — JaquiSMS documentation",
+    "description": "Available events, HMAC-SHA256 signatures, retries, deduplication and secret rotation."
+  },
+  "docsErrors": {
+    "title": "API errors — JaquiSMS documentation",
+    "description": "RFC 9457 problem+json format, public error codes and retry rules."
+  },
+  "docsRateLimits": {
+    "title": "Limits and quotas — JaquiSMS documentation",
+    "description": "Rate limits per API key, account and IP, RateLimit-* headers and segment quotas."
+  },
+  "integrations": {
+    "title": "Integrations — JaquiSMS for developers",
+    "description": "Connect JaquiSMS with JaquiLead, Node.js, NestJS, Python or any application through the REST API."
+  },
+  "integrationJaquilead": {
+    "title": "JaquiLead integration — JaquiSMS",
+    "description": "Connect JaquiLead to JaquiSMS Gateway to send SMS from campaigns and automations with your own SIM."
+  },
+  "integrationNodejs": {
+    "title": "Integrate JaquiSMS with Node.js",
+    "description": "Complete Node.js example: send SMS and verify signed webhooks."
+  },
+  "integrationNestjs": {
+    "title": "Integrate JaquiSMS with NestJS",
+    "description": "NestJS service using the JaquiSMS v1 API, problem+json error handling and idempotency."
+  },
+  "integrationPython": {
+    "title": "Integrate JaquiSMS with Python",
+    "description": "Python requests example to send SMS and check message status."
+  },
+  "faq": {
+    "title": "Frequently asked questions — JaquiSMS",
+    "description": "Answers about requirements, SIM cards, carrier costs, Android permissions, security and updates."
+  },
+  "support": {
+    "title": "Support — JaquiSMS",
+    "description": "Installation guides and troubleshooting for connectivity, permissions, SIM cards and API errors."
+  },
+  "privacy": {
+    "title": "Privacy policy — JaquiSMS",
+    "description": "Draft privacy policy for JaquiSMS Gateway, pending legal review."
+  },
+  "terms": {
+    "title": "Terms and conditions — JaquiSMS",
+    "description": "Draft terms, conditions and acceptable use policy for JaquiSMS Gateway."
+  },
+  "releaseDetail": {
+    "title": "JaquiSMS version details",
+    "description": "Details of a published JaquiSMS Gateway version."
+  },
+  "notFound": {
+    "title": "Page not found — JaquiSMS",
+    "description": "The requested page does not exist or has moved."
+  }
+}

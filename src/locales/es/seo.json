@@ -1,0 +1,90 @@
+{
+  "home": {
+    "title": "JaquiSMS Gateway — Gateway SMS con tu Android y tu SIM",
+    "description": "Envía SMS desde tus aplicaciones con tu propia tarjeta SIM mediante una API REST segura. Gateway SMS para Android con API Keys, webhooks e historial."
+  },
+  "download": {
+    "title": "Descargar JaquiSMS para Android",
+    "description": "Descarga el APK oficial de JaquiSMS Gateway, verifica el checksum SHA-256 y consulta los requisitos e instrucciones de instalación."
+  },
+  "releases": {
+    "title": "Historial de versiones de JaquiSMS",
+    "description": "Consulta las versiones publicadas de JaquiSMS Gateway, sus novedades, requisitos, checksums y estado de distribución."
+  },
+  "docs": {
+    "title": "Documentación de la API de JaquiSMS",
+    "description": "Guías de autenticación, envío de SMS, estados, webhooks, errores y límites de la API pública v1 de JaquiSMS."
+  },
+  "docsGettingStarted": {
+    "title": "Primeros pasos con JaquiSMS — Documentación",
+    "description": "Registra tu dispositivo, crea una API Key y envía tu primer SMS con la API v1 de JaquiSMS."
+  },
+  "docsAuthentication": {
+    "title": "Autenticación de la API — Documentación de JaquiSMS",
+    "description": "API Keys, scopes, estados de la clave y buenas prácticas de seguridad para la API v1."
+  },
+  "docsSendSms": {
+    "title": "Enviar SMS — Documentación de JaquiSMS",
+    "description": "Contrato de POST /sms/send: campos, respuesta 202, idempotencia y expiración de mensajes."
+  },
+  "docsMessageStatus": {
+    "title": "Estados y consulta de mensajes — Documentación",
+    "description": "Estados del mensaje, línea de tiempo de eventos, paginación por cursor y cancelación."
+  },
+  "docsWebhooks": {
+    "title": "Webhooks firmados — Documentación de JaquiSMS",
+    "description": "Eventos disponibles, firma HMAC-SHA256, reintentos, deduplicación y rotación de secretos."
+  },
+  "docsErrors": {
+    "title": "Errores de la API — Documentación de JaquiSMS",
+    "description": "Formato problem+json de RFC 9457, códigos públicos y reglas de reintento."
+  },
+  "docsRateLimits": {
+    "title": "Límites y cuotas — Documentación de JaquiSMS",
+    "description": "Rate limit por API Key, cuenta e IP, cabeceras RateLimit-* y cuotas de segmentos."
+  },
+  "integrations": {
+    "title": "Integraciones — JaquiSMS para desarrolladores",
+    "description": "Integra JaquiSMS con JaquiLead, Node.js, NestJS, Python o cualquier aplicación mediante la API REST."
+  },
+  "integrationJaquilead": {
+    "title": "Integración con JaquiLead — JaquiSMS",
+    "description": "Conecta JaquiLead a JaquiSMS Gateway para enviar SMS desde campañas y automatizaciones con tu propia SIM."
+  },
+  "integrationNodejs": {
+    "title": "Integrar JaquiSMS con Node.js",
+    "description": "Ejemplo completo en Node.js: envío de SMS y verificación de webhooks firmados."
+  },
+  "integrationNestjs": {
+    "title": "Integrar JaquiSMS con NestJS",
+    "description": "Servicio NestJS con la API v1 de JaquiSMS, manejo de errores problem+json e idempotencia."
+  },
+  "integrationPython": {
+    "title": "Integrar JaquiSMS con Python",
+    "description": "Ejemplo en Python con requests para enviar SMS y consultar su estado."
+  },
+  "faq": {
+    "title": "Preguntas frecuentes — JaquiSMS",
+    "description": "Respuestas sobre requisitos, SIM, costos del operador, permisos de Android, seguridad y actualizaciones."
+  },
+  "support": {
+    "title": "Soporte — JaquiSMS",
+    "description": "Guías de instalación, solución de problemas de conexión, permisos, SIM y errores de la API."
+  },
+  "privacy": {
+    "title": "Política de privacidad — JaquiSMS",
+    "description": "Borrador de política de privacidad de JaquiSMS Gateway, pendiente de revisión jurídica."
+  },
+  "terms": {
+    "title": "Términos y condiciones — JaquiSMS",
+    "description": "Borrador de términos y condiciones y política de uso aceptable de JaquiSMS Gateway."
+  },
+  "releaseDetail": {
+    "title": "Versión de JaquiSMS",
+    "description": "Detalle de una versión publicada de JaquiSMS Gateway."
+  },
+  "notFound": {
+    "title": "Página no encontrada — JaquiSMS",
+    "description": "La página solicitada no existe o fue movida."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "code": "404",
+  "title": "This page does not exist",
+  "text": "The link may be broken or the page may have moved. Go back home or read the documentation.",
+  "home": "Back to home",
+  "docs": "Go to documentation",
+  "download": "Go to downloads"
+}

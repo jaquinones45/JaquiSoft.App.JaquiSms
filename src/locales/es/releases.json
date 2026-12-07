@@ -1,0 +1,44 @@
+{
+  "eyebrow": "Versiones",
+  "title": "Historial de versiones",
+  "subtitle": "Todas las versiones publicadas provienen del manifiesto oficial. Las versiones retiradas no se pueden descargar.",
+  "columns": {
+    "version": "Versión",
+    "channel": "Canal",
+    "status": "Estado",
+    "published": "Fecha",
+    "size": "Tamaño",
+    "actions": "Acciones"
+  },
+  "actions": {
+    "details": "Ver detalle",
+    "download": "Descargar"
+  },
+  "badges": {
+    "latest": "Última",
+    "older": "Anterior"
+  },
+  "empty": {
+    "title": "Todavía no hay versiones publicadas",
+    "text": "Cuando se publique el primer APK firmado aparecerá en esta lista."
+  },
+  "detail": {
+    "back": "Volver al historial",
+    "infoTitle": "Detalles de la versión",
+    "notesTitle": "Novedades y correcciones",
+    "securityTitle": "Cambios de seguridad",
+    "securityText": "Los cambios de seguridad se publican dentro de las notas de versión. Actualiza siempre que se recomiende una versión superior.",
+    "installTitle": "Instalación y actualización",
+    "installText": "Actualiza instalando un APK firmado con el mismo certificado y un versionCode superior. Conserva tus datos; no es necesario desinstalar como procedimiento habitual.",
+    "checksumTitle": "Verificación del archivo",
+    "downloadDisabled": "La descarga no está disponible para esta versión.",
+    "notFoundTitle": "Versión no encontrada",
+    "notFoundText": "La versión solicitada no aparece en el manifiesto oficial. Puede haber sido retirada o el enlace ser incorrecto."
+  },
+  "deprecatedNotice": "Esta versión está marcada como obsoleta.",
+  "withdrawnNotice": "Esta versión fue retirada y no se puede descargar.",
+  "error": {
+    "title": "No se pudieron cargar las versiones",
+    "text": "No fue posible consultar el historial. Revisa tu conexión e inténtalo de nuevo."
+  }
+}

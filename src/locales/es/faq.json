@@ -1,0 +1,67 @@
+{
+  "eyebrow": "Preguntas frecuentes",
+  "title": "Preguntas frecuentes",
+  "subtitle": "Respuestas verificadas sobre el producto, los requisitos y el uso responsable.",
+  "items": [
+    {
+      "q": "¿Qué es JaquiSMS?",
+      "a": "JaquiSMS es un gateway SMS compuesto por una app Android y una API REST. La app envía los mensajes con tu propia tarjeta SIM y el backend administra dispositivos, credenciales y estados."
+    },
+    {
+      "q": "¿Necesito un teléfono Android?",
+      "a": "Sí. El envío se ejecuta en un teléfono Android 8.0 o superior con la app instalada y el gateway activo. No se admite iOS."
+    },
+    {
+      "q": "¿Funciona en iPhone?",
+      "a": "No. JaquiSMS Gateway requiere Android. Puedes consultar la documentación y la página de descarga desde cualquier dispositivo, pero el envío necesita un teléfono Android."
+    },
+    {
+      "q": "¿Necesito una tarjeta SIM?",
+      "a": "Sí. El SMS sale por una línea real y consume el plan contratado con tu operador. JaquiSMS no incluye ni vende minutos o mensajes."
+    },
+    {
+      "q": "¿Funciona con Dual SIM?",
+      "a": "Sí. Puedes elegir la SIM disponible en cada envío o dejar que el dispositivo use su línea predeterminada."
+    },
+    {
+      "q": "¿Necesito Internet?",
+      "a": "Sí. El teléfono necesita conexión para recibir los trabajos y reportar estados. La API también requiere HTTPS."
+    },
+    {
+      "q": "¿El teléfono debe permanecer encendido?",
+      "a": "Sí. El dispositivo debe permanecer encendido, conectado y con el gateway activo. Android y el fabricante pueden limitar la ejecución en segundo plano; no se garantiza disponibilidad permanente."
+    },
+    {
+      "q": "¿Cuánto cuesta enviar un SMS?",
+      "a": "JaquiSMS no cobra por mensaje en esta etapa. El costo depende del operador y del plan contratado. No se garantiza envío gratuito, ilimitado ni entrega."
+    },
+    {
+      "q": "¿Puedo utilizar JaquiSMS con JaquiLead?",
+      "a": "Sí. JaquiLead incluye un asistente de conexiones JaquiSMS para validar credenciales, elegir dispositivo y SIM, recibir webhooks, consultar historial y enviar SMS de prueba."
+    },
+    {
+      "q": "¿Puedo integrarlo con otras aplicaciones?",
+      "a": "Sí. Cualquier aplicación capaz de realizar peticiones HTTPS puede usar la API REST v1 con una API Key autorizada."
+    },
+    {
+      "q": "¿Cómo genero una API Key?",
+      "a": "Desde la app JaquiSMS, en la sección de credenciales. La clave se muestra una sola vez y debe guardarse en un gestor de secretos. Puedes limitar sus scopes y dispositivos."
+    },
+    {
+      "q": "¿Qué pasa si el teléfono pierde conexión?",
+      "a": "Los mensajes quedan en cola mientras el dispositivo no está disponible. Si el resultado es ambiguo, el estado pasa a UNKNOWN y no se reenvía automáticamente."
+    },
+    {
+      "q": "¿Cómo actualizo el APK?",
+      "a": "Instala la nueva versión firmada con el mismo certificado y un versionCode superior. No es necesario desinstalar; la app no realiza instalaciones silenciosas."
+    },
+    {
+      "q": "¿Cómo verifico que el APK es oficial?",
+      "a": "Descárgalo solo desde downloads.jaquisoft.com y compara el SHA-256 publicado con el de tu archivo. Si no coincide, no lo instales."
+    },
+    {
+      "q": "¿Qué permisos necesita Android?",
+      "a": "SMS para enviar, estado del teléfono para conocer las líneas, notificaciones para el servicio en primer plano e Internet. El reinicio tras arranque es opcional y está deshabilitado por defecto."
+    }
+  ]
+}

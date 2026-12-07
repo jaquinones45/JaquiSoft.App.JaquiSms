@@ -1,0 +1,366 @@
+{
+  "hero": {
+    "badge": "Gateway SMS para Android",
+    "title": "Convierte tu teléfono Android en un Gateway SMS.",
+    "subtitle": "Envía mensajes SMS desde tus aplicaciones utilizando tu propia tarjeta SIM y una API sencilla, segura e independiente.",
+    "ctaDownload": "Descargar para Android",
+    "ctaDocs": "Ver documentación",
+    "conceptual": "Ilustración conceptual de la app. Aún no hay capturas publicadas.",
+    "chipDevice": "Tu Android, tu SIM",
+    "chipSecurity": "API Keys con scopes",
+    "chipWebhooks": "Webhooks firmados",
+    "phone": {
+      "label": "Vista conceptual de JaquiSMS Mobile",
+      "title": "Mensajes",
+      "deviceStatus": "Gateway activo",
+      "sim": "SIM 1 · línea principal",
+      "queue": "1 en cola",
+      "messages": [
+        {
+          "to": "Pedido #1042",
+          "text": "Tu pedido fue confirmado.",
+          "status": "Entregado"
+        },
+        {
+          "to": "Cita 10:30",
+          "text": "Te esperamos en 30 minutos.",
+          "status": "Enviado"
+        },
+        {
+          "to": "Servicio",
+          "text": "Tu solicitud fue actualizada.",
+          "status": "En cola"
+        }
+      ]
+    },
+    "apiCard": {
+      "title": "API v1",
+      "endpoint": "POST /sms/send",
+      "response": "202 Accepted",
+      "note": "La API encola el mensaje y el dispositivo lo envía cuando está disponible."
+    }
+  },
+  "features": {
+    "eyebrow": "Características",
+    "title": "Control real sobre tu canal de SMS",
+    "subtitle": "Funcionalidades implementadas en el producto, sin promesas de capacidades que todavía no existen.",
+    "items": [
+      {
+        "id": "gateway",
+        "title": "Gateway SMS Android",
+        "description": "La app Android ejecuta los envíos desde su propio radio y reporta el resultado al backend."
+      },
+      {
+        "id": "sim",
+        "title": "Envío con SIM propia",
+        "description": "Los SMS salen por tu línea y tu plan. No dependes de proveedores externos de mensajería."
+      },
+      {
+        "id": "dualSim",
+        "title": "Dual SIM",
+        "description": "Selecciona la SIM disponible para cada envío o permite que el dispositivo use la predeterminada."
+      },
+      {
+        "id": "rest",
+        "title": "API REST v1",
+        "description": "Contrato JSON documentado con respuestas 202, filtros por cursor y cancelación previa al envío."
+      },
+      {
+        "id": "apiKeys",
+        "title": "API Keys con scopes",
+        "description": "Credenciales granulares por dispositivo y operación, con límite de peticiones configurable."
+      },
+      {
+        "id": "devices",
+        "title": "Gestión de dispositivos",
+        "description": "Registro, pausa, reanudación y revocación de dispositivos con presencia en tiempo real."
+      },
+      {
+        "id": "webhooks",
+        "title": "Webhooks firmados",
+        "description": "Eventos HMAC-SHA256, reintentos con backoff, dead letter y rotación de secretos."
+      },
+      {
+        "id": "history",
+        "title": "Historial de mensajes",
+        "description": "Consulta paginada con destinatario enmascarado y línea de tiempo de cada mensaje."
+      },
+      {
+        "id": "statuses",
+        "title": "Estados de envío",
+        "description": "Seguimiento desde QUEUED hasta DELIVERED, con resultados por segmento y estados ambiguos explícitos."
+      },
+      {
+        "id": "metrics",
+        "title": "Métricas y consumo",
+        "description": "Segmentos enviados por día, mes, dispositivo, SIM y API Key, con cuotas internas."
+      },
+      {
+        "id": "websocket",
+        "title": "WebSocket",
+        "description": "Avisos de trabajos disponibles y cancelaciones para dispositivos conectados. No autorizan envíos por sí solos."
+      },
+      {
+        "id": "auth",
+        "title": "Cuentas y acceso social",
+        "description": "Cuentas con roles, cambio de cuenta y acceso con Google o GitHub además del inicio local."
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "Cómo funciona",
+    "title": "De la descarga al primer SMS en cuatro pasos",
+    "subtitle": "JaquiSMS Gateway combina una app Android con un backend que encola los envíos y expone la API.",
+    "steps": [
+      {
+        "title": "Descarga JaquiSMS",
+        "text": "Instala el APK oficial en un teléfono Android compatible. Verifica la versión y el checksum cuando estén publicados."
+      },
+      {
+        "title": "Registra tu dispositivo",
+        "text": "Inicia sesión en la app y registra el teléfono como gateway. El dispositivo obtiene su propia identidad."
+      },
+      {
+        "title": "Genera tus credenciales API",
+        "text": "Crea una API Key con los scopes necesarios y autorízala para el dispositivo que enviará los mensajes."
+      },
+      {
+        "title": "Integra y envía",
+        "text": "Llama a POST /sms/send desde tu aplicación. El gateway envía el SMS con autorización local del propietario."
+      }
+    ],
+    "note": "El teléfono debe permanecer encendido, conectado a Internet y con una SIM compatible. El sistema operativo y el fabricante pueden limitar la ejecución en segundo plano; no se garantiza disponibilidad permanente."
+  },
+  "developer": {
+    "eyebrow": "Para desarrolladores",
+    "title": "Una API REST con contratos claros",
+    "subtitle": "Validada contra el contrato real del backend: cabecera X-API-Key, cuerpo JSON e Idempotency-Key opcional.",
+    "tabs": {
+      "curl": "cURL",
+      "javascript": "JavaScript",
+      "typescript": "TypeScript",
+      "nestjs": "NestJS",
+      "python": "Python",
+      "php": "PHP"
+    },
+    "responseTitle": "Respuesta 202",
+    "responseNote": "HTTP 202 significa que la solicitud fue aceptada y encolada; no significa que el SMS ya haya sido entregado. Consulta el estado final o espera el webhook correspondiente.",
+    "idempotencyTitle": "Idempotencia",
+    "idempotencyText": "Envía Idempotency-Key con un identificador estable por mensaje. Repetir la misma clave con el mismo cuerpo no crea otro SMS ni consume cuota; con otro cuerpo responde 409.",
+    "errorsTitle": "Errores predecibles",
+    "errorsText": "Los errores usan application/problem+json (RFC 9457) con un código estable. Reintenta solo 429, 503 y fallos de red con backoff y jitter; nunca 400, 401, 403, 404, 409 o 422.",
+    "statusTitle": "Estados del mensaje",
+    "statusText": "QUEUED → WAITING_FOR_DEVICE → SENDING → SENT → DELIVERED. Los resultados ambiguos se reportan como UNKNOWN y no se reenvían automáticamente.",
+    "ctaDocs": "Leer la guía de inicio",
+    "responseNoteShort": "HTTP 202 no significa entrega confirmada.",
+    "examples": {
+      "curl": [
+        "curl --request POST \\",
+        "  --url https://api.jaquisms.jaquisoft.com/api/v1/sms/send \\",
+        "  --header \"X-API-Key: jqs_live_EXAMPLE_KEY_REPLACE_ME\" \\",
+        "  --header \"Idempotency-Key: order-1042-welcome\" \\",
+        "  --header \"Content-Type: application/json\" \\",
+        "  --data '{",
+        "    \"deviceId\": \"jqs_dev_EXAMPLE000000000000\",",
+        "    \"phoneNumber\": \"+573001234567\",",
+        "    \"message\": \"Hola desde JaquiSMS\"",
+        "  }'"
+      ],
+      "javascript": [
+        "const response = await fetch(",
+        "  'https://api.jaquisms.jaquisoft.com/api/v1/sms/send',",
+        "  {",
+        "    method: 'POST',",
+        "    headers: {",
+        "      'X-API-Key': process.env.JAQUISMS_API_KEY,",
+        "      'Idempotency-Key': `order-${order.id}-welcome`,",
+        "      'Content-Type': 'application/json',",
+        "    },",
+        "    body: JSON.stringify({",
+        "      deviceId: process.env.JAQUISMS_DEVICE_ID,",
+        "      phoneNumber: '+573001234567',",
+        "      message: 'Hola desde JaquiSMS',",
+        "    }),",
+        "  },",
+        ");",
+        "",
+        "if (response.status !== 202) {",
+        "  throw new Error(`JaquiSMS respondió ${response.status}`);",
+        "}",
+        "",
+        "const message = await response.json();",
+        "console.log(message.messageId, message.status);"
+      ],
+      "typescript": [
+        "type SendSmsResponse = {",
+        "  messageId: string;",
+        "  externalId: string | null;",
+        "  status: string;",
+        "  deviceId: string;",
+        "  simId: string | null;",
+        "  estimatedSegments: number;",
+        "  createdAt: string;",
+        "  duplicated: boolean;",
+        "};",
+        "",
+        "const response = await fetch(`${API_BASE}/sms/send`, {",
+        "  method: 'POST',",
+        "  headers: {",
+        "    'X-API-Key': apiKey,",
+        "    'Idempotency-Key': idempotencyKey,",
+        "    'Content-Type': 'application/json',",
+        "  },",
+        "  body: JSON.stringify({",
+        "    deviceId,",
+        "    phoneNumber: '+573001234567',",
+        "    message: 'Hola desde JaquiSMS',",
+        "    externalId: 'order-1042',",
+        "  }),",
+        "});",
+        "",
+        "if (!response.ok) throw new Error(String(response.status));",
+        "const message = (await response.json()) as SendSmsResponse;"
+      ],
+      "nestjs": [
+        "@Injectable()",
+        "export class JaquiSmsService {",
+        "  constructor(private readonly http: HttpService) {}",
+        "",
+        "  async send(dto: SendSmsDto): Promise<SendSmsResult> {",
+        "    const { data } = await firstValueFrom(",
+        "      this.http.post<SendSmsResult>(",
+        "        `${this.baseUrl}/sms/send`,",
+        "        {",
+        "          deviceId: this.deviceId,",
+        "          phoneNumber: dto.phoneNumber,",
+        "          message: dto.message,",
+        "          externalId: dto.externalId,",
+        "        },",
+        "        {",
+        "          headers: {",
+        "            'X-API-Key': this.apiKey,",
+        "            'Idempotency-Key': dto.idempotencyKey,",
+        "          },",
+        "        },",
+        "      ),",
+        "    );",
+        "    return data;",
+        "  }",
+        "}"
+      ],
+      "python": [
+        "import os",
+        "import requests",
+        "",
+        "response = requests.post(",
+        "    \"https://api.jaquisms.jaquisoft.com/api/v1/sms/send\",",
+        "    headers={",
+        "        \"X-API-Key\": os.environ[\"JAQUISMS_API_KEY\"],",
+        "        \"Idempotency-Key\": \"order-1042-welcome\",",
+        "    },",
+        "    json={",
+        "        \"deviceId\": os.environ[\"JAQUISMS_DEVICE_ID\"],",
+        "        \"phoneNumber\": \"+573001234567\",",
+        "        \"message\": \"Hola desde JaquiSMS\",",
+        "    },",
+        "    timeout=10,",
+        ")",
+        "",
+        "response.raise_for_status()",
+        "print(response.json()[\"messageId\"], response.json()[\"status\"])"
+      ],
+      "php": [
+        "$payload = [",
+        "    'deviceId' => getenv('JAQUISMS_DEVICE_ID'),",
+        "    'phoneNumber' => '+573001234567',",
+        "    'message' => 'Hola desde JaquiSMS',",
+        "];",
+        "",
+        "$ch = curl_init('https://api.jaquisms.jaquisoft.com/api/v1/sms/send');",
+        "curl_setopt_array($ch, [",
+        "    CURLOPT_POST => true,",
+        "    CURLOPT_RETURNTRANSFER => true,",
+        "    CURLOPT_HTTPHEADER => [",
+        "        'X-API-Key: ' . getenv('JAQUISMS_API_KEY'),",
+        "        'Idempotency-Key: order-1042-welcome',",
+        "        'Content-Type: application/json',",
+        "    ],",
+        "    CURLOPT_POSTFIELDS => json_encode($payload),",
+        "]);",
+        "",
+        "$body = json_decode(curl_exec($ch), true);",
+        "echo $body['messageId'], PHP_EOL;"
+      ]
+    },
+    "responseLines": [
+      "{",
+      "  \"messageId\": \"jq_msg_9f1c...\",",
+      "  \"externalId\": \"order-1042\",",
+      "  \"status\": \"QUEUED\",",
+      "  \"deviceId\": \"jqs_dev_EXAMPLE000000000000\",",
+      "  \"simId\": \"sim_1\",",
+      "  \"estimatedSegments\": 1,",
+      "  \"createdAt\": \"2026-12-07T15:04:05.000Z\",",
+      "  \"duplicated\": false",
+      "}"
+    ],
+    "errorLines": [
+      "{",
+      "  \"type\": \"urn:jaquisms:error:invalid_phone_number\",",
+      "  \"title\": \"Unprocessable Entity\",",
+      "  \"status\": 422,",
+      "  \"code\": \"INVALID_PHONE_NUMBER\",",
+      "  \"detail\": \"El número no cumple E.164 para el país de la cuenta.\",",
+      "  \"requestId\": \"req-7f3a...\",",
+      "  \"path\": \"/api/v1/sms/send\",",
+      "  \"timestamp\": \"2026-12-07T15:04:05.000Z\"",
+      "}"
+    ]
+  },
+  "integrations": {
+    "eyebrow": "Integraciones",
+    "title": "Conecta JaquiSMS con tu ecosistema",
+    "subtitle": "JaquiLead es una integración del ecosistema JaquiSoft verificada; el resto son patrones de integración sobre la API REST, no SDK oficiales.",
+    "official": "Integración del ecosistema",
+    "example": "Ejemplo de integración",
+    "generic": "API REST genérica",
+    "viewGuide": "Ver guía",
+    "cards": {
+      "jaquilead": "Asistente de conexión, validación de credenciales, pruebas SMS, webhooks e historial dentro de JaquiLead.",
+      "nodejs": "Envío con fetch y verificación de la firma HMAC de los webhooks en Node.js.",
+      "nestjs": "Módulo y servicio inyectables con manejo de problem+json e idempotencia.",
+      "python": "Envío y consulta de estado desde Python con requests.",
+      "php": "Ejemplo con cURL y manejo de la respuesta 202.",
+      "rest": "Cualquier lenguaje o plataforma que pueda firmar peticiones HTTPS."
+    }
+  },
+  "usecases": {
+    "eyebrow": "Casos de uso",
+    "title": "Comunicaciones transaccionales con consentimiento",
+    "subtitle": "JaquiSMS está pensado para mensajes operativos y autorizados, no para envíos masivos indiscriminados.",
+    "items": [
+      "Confirmaciones de pedidos",
+      "Recordatorios de citas",
+      "Notificaciones de servicios",
+      "Confirmaciones de reservas",
+      "Actualizaciones de solicitudes",
+      "Alertas operativas",
+      "Comunicaciones autorizadas con clientes",
+      "Automatizaciones empresariales"
+    ],
+    "complianceTitle": "Uso responsable",
+    "complianceText": "El remitente debe contar con el consentimiento del destinatario y respetar las políticas del operador y la ley aplicable. JaquiSMS no promueve spam, envíos masivos ilimitados ni evasión de restricciones."
+  },
+  "faqSection": {
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Lo que conviene saber antes de empezar",
+    "subtitle": "Respuestas verificadas sobre requisitos, costos y funcionamiento.",
+    "viewAll": "Ver todas las preguntas"
+  },
+  "cta": {
+    "title": "Prueba JaquiSMS con tu propio teléfono",
+    "text": "Instala la app cuando haya una versión firmada publicada y consulta la documentación para preparar tu integración.",
+    "primary": "Ir a descargas",
+    "secondary": "Leer la documentación"
+  }
+}

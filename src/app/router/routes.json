@@ -1,0 +1,142 @@
+[
+  {
+    "id": "home",
+    "path": "/",
+    "prerender": true,
+    "changeFreq": "weekly",
+    "priority": 1
+  },
+  {
+    "id": "download",
+    "path": "/download",
+    "prerender": true,
+    "changeFreq": "weekly",
+    "priority": 0.9
+  },
+  {
+    "id": "releases",
+    "path": "/releases",
+    "prerender": true,
+    "changeFreq": "weekly",
+    "priority": 0.8
+  },
+  {
+    "id": "docs",
+    "path": "/docs",
+    "prerender": true,
+    "changeFreq": "weekly",
+    "priority": 0.8
+  },
+  {
+    "id": "docsGettingStarted",
+    "path": "/docs/getting-started",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "id": "docsAuthentication",
+    "path": "/docs/authentication",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.7
+  },
+  {
+    "id": "docsSendSms",
+    "path": "/docs/send-sms",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.7
+  },
+  {
+    "id": "docsMessageStatus",
+    "path": "/docs/message-status",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.6
+  },
+  {
+    "id": "docsWebhooks",
+    "path": "/docs/webhooks",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.6
+  },
+  {
+    "id": "docsErrors",
+    "path": "/docs/errors",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.6
+  },
+  {
+    "id": "docsRateLimits",
+    "path": "/docs/rate-limits",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.6
+  },
+  {
+    "id": "integrations",
+    "path": "/integrations",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.8
+  },
+  {
+    "id": "integrationJaquilead",
+    "path": "/integrations/jaquilead",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.7
+  },
+  {
+    "id": "integrationNodejs",
+    "path": "/integrations/nodejs",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.6
+  },
+  {
+    "id": "integrationNestjs",
+    "path": "/integrations/nestjs",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.6
+  },
+  {
+    "id": "integrationPython",
+    "path": "/integrations/python",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.6
+  },
+  {
+    "id": "faq",
+    "path": "/faq",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.6
+  },
+  {
+    "id": "support",
+    "path": "/support",
+    "prerender": true,
+    "changeFreq": "monthly",
+    "priority": 0.5
+  },
+  {
+    "id": "privacy",
+    "path": "/privacy",
+    "prerender": true,
+    "changeFreq": "yearly",
+    "priority": 0.3
+  },
+  {
+    "id": "terms",
+    "path": "/terms",
+    "prerender": true,
+    "changeFreq": "yearly",
+    "priority": 0.3
+  }
+]

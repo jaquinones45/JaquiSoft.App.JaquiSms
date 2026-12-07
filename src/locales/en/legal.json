@@ -1,0 +1,200 @@
+{
+  "banner": {
+    "title": "Document pending legal review",
+    "text": "This is a product draft and not legal advice. JaquiSoft must validate corporate information, legal contact details and data processing before final publication."
+  },
+  "updated": "Last updated: December 7, 2026",
+  "privacy": {
+    "title": "Privacy policy",
+    "subtitle": "How JaquiSMS processes the data required to operate the gateway.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Controller"
+      },
+      {
+        "type": "p",
+        "text": "JaquiSoft is responsible for the JaquiSMS product, subject to verification of its legal information and contact details. The available public channel is the JaquiSoft corporate site."
+      },
+      {
+        "type": "h2",
+        "text": "Data processed by the service"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Account data: email, display name, session identifiers and social sign-in identities.",
+          "Device data: public identifier, model, connection state, reported SIM and versions.",
+          "Message data: recipient (masked in responses), content, states, events and per-segment results.",
+          "Technical data: request logs, requestId, aggregate metrics and errors without secrets."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Purposes"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Provide the SMS sending and query service.",
+          "Authenticate users, devices and API keys.",
+          "Prevent abuse, fraud and unauthorized access.",
+          "Measure usage, apply quotas and operate internal billing when applicable.",
+          "Comply with legal obligations and handle support requests."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Retention"
+      },
+      {
+        "type": "p",
+        "text": "Messages and events are kept for the periods configured by the operator (for example, messages 90 days, webhook events 30 days and deliveries 90 days). Audit and security logs may be retained longer when required by law."
+      },
+      {
+        "type": "h2",
+        "text": "Recipients and third parties"
+      },
+      {
+        "type": "p",
+        "text": "Data may be processed by infrastructure, database, cache and transactional email providers required to operate the service. JaquiSMS does not sell personal data or share it with external SMS providers."
+      },
+      {
+        "type": "h2",
+        "text": "Android permissions"
+      },
+      {
+        "type": "p",
+        "text": "The app requests SMS sending, phone state, notifications and internet permissions. It does not use accessibility services, read personal SMS or collect IMEI or restricted identifiers."
+      },
+      {
+        "type": "h2",
+        "text": "Security"
+      },
+      {
+        "type": "p",
+        "text": "API keys are stored as hashes and shown only once. Webhooks are signed with HMAC-SHA256. Device tokens do not administer accounts. The operator can configure encryption in transit and backups."
+      },
+      {
+        "type": "h2",
+        "text": "Rights"
+      },
+      {
+        "type": "p",
+        "text": "Data subjects may request access, correction or deletion through the contact channel published on the JaquiSoft corporate site. Requests are handled according to applicable regulations and retention obligations."
+      },
+      {
+        "type": "h2",
+        "text": "Minors and content"
+      },
+      {
+        "type": "p",
+        "text": "The service targets organizations and professionals. The user is responsible for message content and recipient consent."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms and conditions",
+    "subtitle": "Terms of use and acceptable use policy for JaquiSMS Gateway.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Acceptance"
+      },
+      {
+        "type": "p",
+        "text": "By installing the app or using the API, the user accepts these terms. When acting on behalf of an organization, the user declares authority to accept them."
+      },
+      {
+        "type": "h2",
+        "text": "Service description"
+      },
+      {
+        "type": "p",
+        "text": "JaquiSMS Gateway lets external applications queue SMS and send them through an Android phone and the user's SIM. The service does not include messages, balance or connectivity: these are provided by the user's carrier."
+      },
+      {
+        "type": "h2",
+        "text": "APK distribution"
+      },
+      {
+        "type": "list",
+        "items": [
+          "The official APK is distributed only from JaquiSoft domains.",
+          "Redistributing modified versions or impersonating the signing certificate is not allowed.",
+          "The user must verify the checksum and origin before installing.",
+          "Updates require a higher versionCode and the same signature."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Acceptable use"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Send messages only to recipients who have given consent.",
+          "Identify the sender and offer an opt-out mechanism where appropriate.",
+          "Comply with carrier policies, API limits and applicable law.",
+          "Do not use the service for spam, threats, fraud, impersonation or illegal content.",
+          "Do not attempt to bypass Android, carrier or platform restrictions.",
+          "Do not perform unauthorized bulk sending or automations that violate third-party rights."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "User responsibilities"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Keep the phone powered on, connected and with a valid SIM.",
+          "Protect credentials, API keys and webhook secrets.",
+          "Verify the accuracy of numbers and message content.",
+          "Handle opt-out requests and recipient complaints.",
+          "Comply with the tax and regulatory obligations of your activity."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Availability and delivery"
+      },
+      {
+        "type": "p",
+        "text": "The service is provided as available. There is no guarantee that the phone stays active, that the carrier delivers the SMS or that DELIVERED states are final. Ambiguous states are reported as UNKNOWN."
+      },
+      {
+        "type": "h2",
+        "text": "Costs"
+      },
+      {
+        "type": "p",
+        "text": "SMS costs depend on the carrier and the user's plan. JaquiSMS does not promise free or unlimited sending."
+      },
+      {
+        "type": "h2",
+        "text": "Suspension"
+      },
+      {
+        "type": "p",
+        "text": "JaquiSoft may suspend accounts, devices or keys that breach these terms, pose a security risk or affect third parties."
+      },
+      {
+        "type": "h2",
+        "text": "Limitation of liability"
+      },
+      {
+        "type": "p",
+        "text": "To the extent permitted by law, JaquiSoft is not liable for indirect damages, lost profits or harm derived from use of the service, the carrier or the user's device. Nothing in these terms excludes liability that cannot legally be limited."
+      },
+      {
+        "type": "h2",
+        "text": "Changes"
+      },
+      {
+        "type": "p",
+        "text": "These terms may be updated. The current version will be published on this page with its update date."
+      }
+    ]
+  }
+}

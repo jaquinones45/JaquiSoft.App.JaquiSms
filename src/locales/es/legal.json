@@ -1,0 +1,200 @@
+{
+  "banner": {
+    "title": "Documento pendiente de revisión jurídica",
+    "text": "Este texto es un borrador preparado para el producto y no constituye asesoría legal. JaquiSoft debe validar la información societaria, los datos de contacto legales y el tratamiento de datos antes de su publicación definitiva."
+  },
+  "updated": "Última actualización: 7 de diciembre de 2026",
+  "privacy": {
+    "title": "Política de privacidad",
+    "subtitle": "Cómo trata JaquiSMS los datos necesarios para operar el gateway.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Responsable"
+      },
+      {
+        "type": "p",
+        "text": "JaquiSoft es responsable del producto JaquiSMS, sujeto a verificación de su información legal y datos de contacto. El canal público disponible es el sitio corporativo de JaquiSoft."
+      },
+      {
+        "type": "h2",
+        "text": "Datos que trata el servicio"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Datos de cuenta: correo, nombre visible, identificadores de sesión e identidades de acceso social.",
+          "Datos de dispositivo: identificador público, modelo, estado de conexión, SIM reportada y versiones.",
+          "Datos de mensajes: destinatario (enmascarado en las respuestas), contenido, estados, eventos y resultados por segmento.",
+          "Datos técnicos: registros de peticiones, requestId, métricas agregadas y errores sin secretos."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Finalidades"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Prestar el servicio de envío y consulta de SMS.",
+          "Autenticar usuarios, dispositivos y API Keys.",
+          "Prevenir abuso, fraude y accesos no autorizados.",
+          "Medir consumo, aplicar cuotas y operar la facturación interna cuando corresponda.",
+          "Cumplir obligaciones legales y atender solicitudes de soporte."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Conservación"
+      },
+      {
+        "type": "p",
+        "text": "Los mensajes y eventos se conservan durante los periodos configurados por el operador (por ejemplo, mensajes 90 días, eventos de webhook 30 días y entregas 90 días). Los registros de auditoría y seguridad pueden conservarse más tiempo cuando la ley lo exija."
+      },
+      {
+        "type": "h2",
+        "text": "Destinatarios y terceros"
+      },
+      {
+        "type": "p",
+        "text": "Los datos pueden tratarse mediante proveedores de infraestructura, base de datos, caché y correo transaccional necesarios para operar el servicio. JaquiSMS no vende datos personales ni los comparte con proveedores externos de SMS."
+      },
+      {
+        "type": "h2",
+        "text": "Permisos de Android"
+      },
+      {
+        "type": "p",
+        "text": "La app solicita permisos de envío de SMS, estado del teléfono, notificaciones e Internet. No usa servicios de accesibilidad, no lee SMS personales y no recopila IMEI ni identificadores restringidos."
+      },
+      {
+        "type": "h2",
+        "text": "Seguridad"
+      },
+      {
+        "type": "p",
+        "text": "Las API Keys se almacenan como hash y se muestran una sola vez. Los webhooks se firman con HMAC-SHA256. Los tokens de dispositivo no administran cuentas. El operador puede configurar cifrado en tránsito y respaldos."
+      },
+      {
+        "type": "h2",
+        "text": "Derechos"
+      },
+      {
+        "type": "p",
+        "text": "El titular puede solicitar acceso, corrección o eliminación de sus datos a través del canal de contacto publicado en el sitio corporativo de JaquiSoft. Las solicitudes se atienden conforme a la normativa aplicable y a las obligaciones de conservación."
+      },
+      {
+        "type": "h2",
+        "text": "Menores y contenido"
+      },
+      {
+        "type": "p",
+        "text": "El servicio está dirigido a organizaciones y profesionales. El usuario es responsable del contenido de los mensajes y del consentimiento de los destinatarios."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Términos y condiciones",
+    "subtitle": "Condiciones de uso y política de uso aceptable de JaquiSMS Gateway.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Aceptación"
+      },
+      {
+        "type": "p",
+        "text": "Al instalar la app o utilizar la API, el usuario acepta estos términos. Si actúa en nombre de una organización, declara tener autorización para aceptarlos."
+      },
+      {
+        "type": "h2",
+        "text": "Descripción del servicio"
+      },
+      {
+        "type": "p",
+        "text": "JaquiSMS Gateway permite encolar SMS desde aplicaciones externas y enviarlos mediante un teléfono Android y una SIM del usuario. El servicio no incluye mensajes, saldo ni conectividad: son provistos por el operador del usuario."
+      },
+      {
+        "type": "h2",
+        "text": "Distribución del APK"
+      },
+      {
+        "type": "list",
+        "items": [
+          "El APK oficial se distribuye únicamente desde los dominios de JaquiSoft.",
+          "No se permite redistribuir versiones modificadas ni suplantar el certificado de firma.",
+          "El usuario debe verificar el checksum y el origen antes de instalar.",
+          "Las actualizaciones requerirán un versionCode superior y la misma firma."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Uso aceptable"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Enviar mensajes únicamente a destinatarios que hayan otorgado su consentimiento.",
+          "Identificar al remitente y ofrecer un mecanismo de baja cuando corresponda.",
+          "Respetar las políticas del operador, los límites de la API y la ley aplicable.",
+          "No utilizar el servicio para spam, amenazas, fraude, suplantación o contenido ilegal.",
+          "No intentar evadir restricciones de Android, del operador o de la plataforma.",
+          "No realizar envíos masivos no autorizados ni automatizaciones que vulneren derechos de terceros."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Responsabilidades del usuario"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Mantener el teléfono encendido, conectado y con una SIM válida.",
+          "Proteger sus credenciales, API Keys y secretos de webhook.",
+          "Verificar la exactitud de los números y el contenido de los mensajes.",
+          "Atender las solicitudes de baja y las reclamaciones de los destinatarios.",
+          "Cumplir las obligaciones fiscales y regulatorias de su actividad."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Disponibilidad y entrega"
+      },
+      {
+        "type": "p",
+        "text": "El servicio se ofrece según disponibilidad. No se garantiza que el teléfono permanezca activo, que el operador entregue el SMS ni que los estados DELIVERED sean definitivos. Los estados ambiguos se reportan como UNKNOWN."
+      },
+      {
+        "type": "h2",
+        "text": "Costos"
+      },
+      {
+        "type": "p",
+        "text": "Los costos de los SMS dependen del operador y del plan del usuario. JaquiSMS no promete envíos gratuitos o ilimitados."
+      },
+      {
+        "type": "h2",
+        "text": "Suspensión"
+      },
+      {
+        "type": "p",
+        "text": "JaquiSoft puede suspender cuentas, dispositivos o claves que incumplan estos términos, representen un riesgo de seguridad o afecten a terceros."
+      },
+      {
+        "type": "h2",
+        "text": "Limitación de responsabilidad"
+      },
+      {
+        "type": "p",
+        "text": "En la medida permitida por la ley, JaquiSoft no responde por daños indirectos, lucro cesante ni perjuicios derivados del uso del servicio, del operador o del dispositivo del usuario. Nada en estos términos excluye responsabilidades que no puedan limitarse legalmente."
+      },
+      {
+        "type": "h2",
+        "text": "Cambios"
+      },
+      {
+        "type": "p",
+        "text": "Estos términos pueden actualizarse. La versión vigente se publicará en esta página con su fecha de actualización."
+      }
+    ]
+  }
+}

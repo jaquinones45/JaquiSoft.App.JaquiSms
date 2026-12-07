@@ -1,0 +1,19 @@
+{
+  "name": "JaquiSMS Gateway",
+  "short_name": "JaquiSMS",
+  "description": "Gateway SMS con tu propio teléfono Android y tu tarjeta SIM.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#F8FAFC",
+  "theme_color": "#635BFF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

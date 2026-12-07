@@ -1,0 +1,80 @@
+{
+  "eyebrow": "Support",
+  "title": "JaquiSMS support",
+  "subtitle": "Guides to solve the most common problems before contacting the team.",
+  "contact": {
+    "title": "Official contact",
+    "text": "The JaquiSoft corporate site is the reference public channel. No web forms are enabled without a working backend.",
+    "siteLabel": "Corporate site",
+    "note": "Include the APK version, phone model and API requestId when applicable. Never send your API key or webhook secret."
+  },
+  "guides": {
+    "title": "Quick guides",
+    "items": [
+      {
+        "title": "APK installation",
+        "text": "Download from the official page, verify the checksum and follow the twelve documented installation steps."
+      },
+      {
+        "title": "API first steps",
+        "text": "Register the device, create an API key and send a test SMS with the X-API-Key header."
+      },
+      {
+        "title": "Webhooks",
+        "text": "Verify the HMAC signature over the raw body and deduplicate by X-JaquiSMS-Event-Id."
+      }
+    ]
+  },
+  "troubleshooting": {
+    "title": "Troubleshooting",
+    "items": [
+      {
+        "title": "The gateway will not connect",
+        "steps": [
+          "Check that the phone has internet and the app is open or the service is active.",
+          "Check that the device is not paused or revoked in the app.",
+          "Disable battery optimization for JaquiSMS if the manufacturer allows it.",
+          "Restart the gateway from the app and check device presence."
+        ]
+      },
+      {
+        "title": "Android blocks the installation",
+        "steps": [
+          "Temporarily allow installation from the browser or file manager you used.",
+          "Do not disable Google Play Protect.",
+          "If the warning persists, verify the APK source and SHA-256 checksum."
+        ]
+      },
+      {
+        "title": "The SMS is not sent",
+        "steps": [
+          "Confirm the SIM has balance and coverage.",
+          "Verify that SMS and phone-state permissions are granted.",
+          "Check the message state: UNKNOWN requires manual review.",
+          "Check API key quotas and rate limits."
+        ]
+      },
+      {
+        "title": "The API responds 401 or 403",
+        "steps": [
+          "Confirm the header is X-API-Key and the key is active.",
+          "Verify the API key has the required scope (for example, sms:send).",
+          "Check that the deviceId is authorized on the key.",
+          "If you changed or rotated the key, update the secret in your integration."
+        ]
+      },
+      {
+        "title": "Download unavailable",
+        "steps": [
+          "The download only appears when a signed APK and a valid manifest are published.",
+          "If the manifest fails to load, check your connection and try again.",
+          "Do not use third-party links or copies received through messaging apps."
+        ]
+      }
+    ]
+  },
+  "future": {
+    "title": "Future JaquiFix integration",
+    "text": "Support is expected to connect to JaquiFix when that integration becomes available. This page does not simulate tickets or form submissions."
+  }
+}

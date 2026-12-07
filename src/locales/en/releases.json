@@ -1,0 +1,44 @@
+{
+  "eyebrow": "Releases",
+  "title": "Release history",
+  "subtitle": "Every published version comes from the official manifest. Withdrawn versions cannot be downloaded.",
+  "columns": {
+    "version": "Version",
+    "channel": "Channel",
+    "status": "Status",
+    "published": "Date",
+    "size": "Size",
+    "actions": "Actions"
+  },
+  "actions": {
+    "details": "View details",
+    "download": "Download"
+  },
+  "badges": {
+    "latest": "Latest",
+    "older": "Older"
+  },
+  "empty": {
+    "title": "No releases published yet",
+    "text": "Once the first signed APK is published it will appear in this list."
+  },
+  "detail": {
+    "back": "Back to release history",
+    "infoTitle": "Version details",
+    "notesTitle": "What's new and fixes",
+    "securityTitle": "Security changes",
+    "securityText": "Security changes are published within the release notes. Always update when a newer version is recommended.",
+    "installTitle": "Install and update",
+    "installText": "Update by installing an APK signed with the same certificate and a higher versionCode. Your data is preserved; uninstalling is not a normal update procedure.",
+    "checksumTitle": "File verification",
+    "downloadDisabled": "Download is not available for this version.",
+    "notFoundTitle": "Version not found",
+    "notFoundText": "The requested version is not in the official manifest. It may have been withdrawn or the link may be incorrect."
+  },
+  "deprecatedNotice": "This version is marked as deprecated.",
+  "withdrawnNotice": "This version was withdrawn and cannot be downloaded.",
+  "error": {
+    "title": "Could not load releases",
+    "text": "The release history could not be loaded. Check your connection and try again."
+  }
+}

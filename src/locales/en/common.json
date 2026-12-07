@@ -1,0 +1,100 @@
+{
+  "brand": {
+    "name": "JaquiSMS",
+    "product": "JaquiSMS Gateway",
+    "tagline": "SMS gateway with your own SIM"
+  },
+  "nav": {
+    "features": "Features",
+    "how": "How it works",
+    "integrations": "Integrations",
+    "docs": "Documentation",
+    "faq": "FAQ",
+    "download": "Download APK",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content",
+    "home": "Home"
+  },
+  "theme": {
+    "label": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Change language",
+    "es": "Español",
+    "en": "English"
+  },
+  "actions": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyError": "Could not copy",
+    "retry": "Retry",
+    "viewDocs": "View documentation",
+    "downloadApk": "Download APK",
+    "copyChecksum": "Copy checksum",
+    "copyLink": "Copy link",
+    "backHome": "Back to home",
+    "viewAllReleases": "View all releases",
+    "openInNewTab": "opens in a new tab"
+  },
+  "release": {
+    "latest": "Latest version",
+    "version": "Version",
+    "versionCode": "Version code",
+    "size": "APK size",
+    "published": "Published",
+    "android": "Minimum Android",
+    "architectures": "Architectures",
+    "channel": "Channel",
+    "checksum": "SHA-256",
+    "channelValue": {
+      "stable": "Stable",
+      "beta": "Beta"
+    },
+    "statusValue": {
+      "available": "Available",
+      "deprecated": "Deprecated",
+      "withdrawn": "Withdrawn"
+    },
+    "notAvailable": "The application is not available for download yet.",
+    "unavailableHint": "Once a signed version is published it will appear here with its verified checksum.",
+    "invalid": "The release manifest is invalid. Download is disabled for security reasons.",
+    "error": "The release manifest could not be loaded.",
+    "offline": "You appear to be offline. Check your connection and try again.",
+    "loading": "Checking the latest version…",
+    "seeReleases": "View release history",
+    "viewRelease": "View release",
+    "withdrawnNote": "This version was withdrawn and cannot be downloaded from this site.",
+    "deprecatedNote": "This version is marked as deprecated. Use the latest stable version instead.",
+    "olderVersion": "Older version",
+    "notesEmpty": "No release notes published.",
+    "minSdk": "minSdk {{sdk}}"
+  },
+  "footer": {
+    "product": "Product",
+    "developers": "Developers",
+    "company": "Company",
+    "legal": "Legal",
+    "download": "Download",
+    "releases": "Releases",
+    "docs": "Documentation",
+    "integrations": "Integrations",
+    "support": "Support",
+    "faq": "FAQ",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "site": "Corporate site",
+    "contact": "Contact",
+    "rights": "© {{year}} JaquiSoft. JaquiSMS is an independent product.",
+    "disclaimer": "SMS costs and limits depend on the carrier and your plan. Delivery is not guaranteed.",
+    "language": "Language"
+  },
+  "states": {
+    "loading": "Loading…",
+    "error": "Something went wrong.",
+    "empty": "No content available."
+  }
+}

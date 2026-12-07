@@ -1,0 +1,100 @@
+{
+  "brand": {
+    "name": "JaquiSMS",
+    "product": "JaquiSMS Gateway",
+    "tagline": "Gateway SMS con tu propia SIM"
+  },
+  "nav": {
+    "features": "Características",
+    "how": "Cómo funciona",
+    "integrations": "Integraciones",
+    "docs": "Documentación",
+    "faq": "Preguntas frecuentes",
+    "download": "Descargar APK",
+    "menu": "Abrir menú",
+    "close": "Cerrar menú",
+    "skip": "Saltar al contenido",
+    "home": "Inicio"
+  },
+  "theme": {
+    "label": "Cambiar tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "language": {
+    "label": "Cambiar idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "actions": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyError": "No se pudo copiar",
+    "retry": "Reintentar",
+    "viewDocs": "Ver documentación",
+    "downloadApk": "Descargar APK",
+    "copyChecksum": "Copiar checksum",
+    "copyLink": "Copiar enlace",
+    "backHome": "Volver al inicio",
+    "viewAllReleases": "Ver todas las versiones",
+    "openInNewTab": "abre en una pestaña nueva"
+  },
+  "release": {
+    "latest": "Última versión",
+    "version": "Versión",
+    "versionCode": "Version code",
+    "size": "Tamaño del APK",
+    "published": "Fecha de publicación",
+    "android": "Android mínimo",
+    "architectures": "Arquitecturas",
+    "channel": "Canal",
+    "checksum": "SHA-256",
+    "channelValue": {
+      "stable": "Estable",
+      "beta": "Beta"
+    },
+    "statusValue": {
+      "available": "Disponible",
+      "deprecated": "Obsoleta",
+      "withdrawn": "Retirada"
+    },
+    "notAvailable": "La aplicación todavía no está disponible para descarga.",
+    "unavailableHint": "Cuando se publique una versión firmada aparecerá aquí con su checksum verificado.",
+    "invalid": "El manifiesto de versiones no es válido. La descarga está deshabilitada por seguridad.",
+    "error": "No se pudo consultar el manifiesto de versiones.",
+    "offline": "Sin conexión. Revisa tu red e inténtalo de nuevo.",
+    "loading": "Consultando la última versión…",
+    "seeReleases": "Ver historial de versiones",
+    "viewRelease": "Ver versión",
+    "withdrawnNote": "Esta versión fue retirada y no se puede descargar desde este sitio.",
+    "deprecatedNote": "Esta versión está marcada como obsoleta. Se recomienda usar la última versión estable.",
+    "olderVersion": "Versión anterior",
+    "notesEmpty": "Sin notas de versión publicadas.",
+    "minSdk": "minSdk {{sdk}}"
+  },
+  "footer": {
+    "product": "Producto",
+    "developers": "Desarrolladores",
+    "company": "Empresa",
+    "legal": "Legal",
+    "download": "Descargar",
+    "releases": "Versiones",
+    "docs": "Documentación",
+    "integrations": "Integraciones",
+    "support": "Soporte",
+    "faq": "Preguntas frecuentes",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "site": "Sitio corporativo",
+    "contact": "Contacto",
+    "rights": "© {{year}} JaquiSoft. JaquiSMS es un producto independiente.",
+    "disclaimer": "Los costos y límites de los SMS dependen del operador y del plan contratado. La entrega no está garantizada.",
+    "language": "Idioma"
+  },
+  "states": {
+    "loading": "Cargando…",
+    "error": "Ocurrió un error.",
+    "empty": "No hay contenido disponible."
+  }
+}

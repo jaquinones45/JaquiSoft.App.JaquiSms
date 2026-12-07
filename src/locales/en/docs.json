@@ -1,0 +1,673 @@
+{
+  "layout": {
+    "searchLabel": "Search the documentation",
+    "searchPlaceholder": "Search guides…",
+    "noResults": "No results",
+    "onThisPage": "On this page",
+    "previous": "Previous",
+    "next": "Next",
+    "overview": "Introduction",
+    "badge": "API v1",
+    "copyCode": "Copy code",
+    "updated": "Current public API v1 contract"
+  },
+  "nav": {
+    "overview": "Introduction",
+    "gettingStarted": "Getting started",
+    "authentication": "Authentication",
+    "sendSms": "Send SMS",
+    "messageStatus": "Status and history",
+    "webhooks": "Webhooks",
+    "errors": "Errors",
+    "rateLimits": "Limits and quotas"
+  },
+  "pages": {
+    "overview": {
+      "title": "API documentation",
+      "description": "The JaquiSMS public API v1 lets you queue transactional SMS on the Android devices registered by your account.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The backend never sends SMS itself: it validates the request, queues it and the Android gateway executes it with your SIM when available. This documentation reflects the real public API v1 contract."
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "An accepted request is not a delivered SMS",
+          "text": "A 202 response confirms the message was queued. Delivery depends on the device, the carrier network and the recipient."
+        },
+        {
+          "type": "h2",
+          "text": "What you can do"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Send SMS with your own device and SIM.",
+            "Estimate segments before sending.",
+            "Check the status and timeline of every message.",
+            "Cancel messages before the device starts sending.",
+            "Receive signed webhooks for state changes.",
+            "Check segment usage per day, device, SIM and API key."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Base URL"
+        },
+        {
+          "type": "code",
+          "lang": "http",
+          "title": "Production",
+          "lines": ["https://api.jaquisms.jaquisoft.com/api/v1"]
+        },
+        {
+          "type": "p",
+          "text": "All responses are JSON. Errors use application/problem+json with the RFC 9457 format."
+        },
+        {
+          "type": "h2",
+          "text": "Main endpoints"
+        },
+        {
+          "type": "table",
+          "headers": ["Method", "Path", "Description"],
+          "rows": [
+            ["POST", "/sms/send", "Queue an SMS (202)"],
+            ["POST", "/sms/estimate", "Estimate segments without queuing"],
+            ["GET", "/sms", "Cursor-paginated history"],
+            ["GET", "/sms/:messageId", "Current message status"],
+            ["GET", "/sms/:messageId/events", "Status timeline"],
+            ["POST", "/sms/:messageId/cancel", "Cancel before execution"],
+            ["GET", "/sms/usage", "Account usage"],
+            ["GET", "/integrations/verify", "Verify the API key"],
+            ["GET", "/integrations/devices", "Authorized devices"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "The public API may be disabled",
+          "text": "The operator can disable the public API or remote sending. In that case routes respond with 503 and a stable error code."
+        }
+      ]
+    },
+    "gettingStarted": {
+      "title": "Getting started",
+      "description": "Register your device, create an API key and send your first SMS.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Requirements"
+        },
+        {
+          "type": "list",
+          "items": [
+            "An Android 8.0 or newer phone with a compatible SIM.",
+            "The JaquiSMS app installed and the gateway active.",
+            "An account allowed to manage devices and API keys.",
+            "A server or application able to make HTTPS requests."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "1. Register your device"
+        },
+        {
+          "type": "p",
+          "text": "Sign in to the app, register the phone as a device and activate the gateway. The device receives a public jqs_dev_... identifier that you will use as deviceId."
+        },
+        {
+          "type": "p",
+          "text": "The phone must stay powered on, connected and with the app in the foreground or the service enabled. Android and the manufacturer may limit background execution."
+        },
+        {
+          "type": "h2",
+          "text": "2. Create an API key"
+        },
+        {
+          "type": "p",
+          "text": "From the app, create an API key with the scopes you need and authorize it for the device. The secret is shown only once and starts with jqs_live_ (or jqs_test_ in sandbox)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "sms:send — send and estimate.",
+            "sms:read — read messages.",
+            "sms:cancel — cancel messages.",
+            "usage:read — read usage.",
+            "devices:read — list authorized devices.",
+            "devices:status — read device presence."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "3. Send your first SMS"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "title": "Request",
+          "lines": [
+            "curl --request POST \\",
+            "  --url https://api.jaquisms.jaquisoft.com/api/v1/sms/send \\",
+            "  --header \"X-API-Key: jqs_live_EXAMPLE_KEY_REPLACE_ME\" \\",
+            "  --header \"Idempotency-Key: first-message-001\" \\",
+            "  --header \"Content-Type: application/json\" \\",
+            "  --data '{",
+            "    \"deviceId\": \"jqs_dev_EXAMPLE000000000000\",",
+            "    \"phoneNumber\": \"+573001234567\",",
+            "    \"message\": \"Hola desde JaquiSMS\"",
+            "  }'"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "202 Accepted",
+          "text": "The message was queued. Check GET /sms/{messageId} or configure a webhook to learn the final status."
+        },
+        {
+          "type": "h2",
+          "text": "Sandbox"
+        },
+        {
+          "type": "p",
+          "text": "Keys starting with jqs_test_ run in sandbox mode when the operator enables it: they do not use a real device or consume sending quota. The response keeps the same contract."
+        }
+      ]
+    },
+    "authentication": {
+      "title": "Authentication",
+      "description": "The public API uses an X-API-Key header. User and device credentials are not interchangeable.",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Credential", "Header", "Use"],
+          "rows": [
+            ["API key", "X-API-Key: jqs_live_...", "External integrations"],
+            ["User JWT", "Authorization: Bearer", "Mobile panel"],
+            ["Device token", "Authorization: Bearer", "Gateway protocol"]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Authentication header"
+        },
+        {
+          "type": "code",
+          "lang": "http",
+          "lines": ["X-API-Key: jqs_live_EXAMPLE_KEY_REPLACE_ME"]
+        },
+        {
+          "type": "p",
+          "text": "The key is sent only in the header. It is not accepted as a query parameter or inside the body. Every request is scoped to the account that owns the key."
+        },
+        {
+          "type": "h2",
+          "text": "Scopes"
+        },
+        {
+          "type": "table",
+          "headers": ["Scope", "Enables"],
+          "rows": [
+            ["integration:validate", "Validate credentials and access"],
+            ["devices:read", "List devices and verify the key"],
+            ["devices:status", "Real-time device status"],
+            ["sms:send", "POST /sms/send and /sms/estimate"],
+            ["sms:read", "Message and event reads"],
+            ["sms:cancel", "Cancellation before execution"],
+            ["usage:read", "Usage and limits"]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key states"
+        },
+        {
+          "type": "list",
+          "items": [
+            "ACTIVE — the key works.",
+            "PAUSED — responds 401 INVALID_API_KEY.",
+            "REVOKED — responds 401 INVALID_API_KEY."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Best practices"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Store the key in a secret manager, never in the repository.",
+            "Do not embed production keys in mobile apps or public frontends.",
+            "Use separate keys per integration and limit their scopes and devices.",
+            "Rotate the key if you suspect exposure; the value is shown only when created or rotated."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Never share the key",
+          "text": "The backend stores only a hash of the API key. If you lose it, you must rotate it. Do not include it in logs, screenshots or support messages."
+        }
+      ]
+    },
+    "sendSms": {
+      "title": "Send SMS",
+      "description": "Full POST /sms/send contract, the 202 response and idempotency.",
+      "blocks": [
+        {
+          "type": "endpoint",
+          "method": "POST",
+          "path": "/sms/send",
+          "summary": "Queues a remote SMS. Requires the sms:send scope."
+        },
+        {
+          "type": "h2",
+          "text": "Body fields"
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Required", "Rules"],
+          "rows": [
+            ["deviceId", "Yes", "jqs_dev_... authorized by the API key"],
+            ["phoneNumber", "Yes", "E.164; normalized with the account country"],
+            ["message", "Yes", "Maximum segments configured by the operator"],
+            ["simId", "No", "If omitted, the device uses its default SIM"],
+            ["externalId", "No", "Your own identifier for correlation"],
+            ["metadata", "No", "Free-form object; never returned to third parties"],
+            ["expiresInSeconds", "No", "Between 60 and 86400; the message expires if not sent"]
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "title": "Request",
+          "lines": [
+            "curl --request POST \\",
+            "  --url https://api.jaquisms.jaquisoft.com/api/v1/sms/send \\",
+            "  --header \"X-API-Key: jqs_live_EXAMPLE_KEY_REPLACE_ME\" \\",
+            "  --header \"Idempotency-Key: order-1042-welcome\" \\",
+            "  --header \"Content-Type: application/json\" \\",
+            "  --data '{",
+            "    \"deviceId\": \"jqs_dev_EXAMPLE000000000000\",",
+            "    \"phoneNumber\": \"+573001234567\",",
+            "    \"message\": \"Your order has been confirmed.\",",
+            "    \"externalId\": \"order-1042\",",
+            "    \"metadata\": { \"source\": \"orders\" }",
+            "  }'"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "Idempotency-Key",
+          "text": "Optional but recommended. Use a stable value per logical message (for example, the order id). Repeating the same key with the same body returns duplicated: true without creating another message."
+        },
+        {
+          "type": "h2",
+          "text": "202 response"
+        },
+        {
+          "type": "code",
+          "lang": "json",
+          "lines": [
+            "{",
+            "  \"messageId\": \"jq_msg_9f1c...\",",
+            "  \"externalId\": \"order-1042\",",
+            "  \"status\": \"QUEUED\",",
+            "  \"deviceId\": \"jqs_dev_EXAMPLE000000000000\",",
+            "  \"simId\": \"sim_1\",",
+            "  \"estimatedSegments\": 1,",
+            "  \"createdAt\": \"2026-12-07T15:04:05.000Z\",",
+            "  \"duplicated\": false",
+            "}"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The request was accepted and queued. The device will send the SMS when available and with local authorization. A 202 does not confirm delivery."
+        },
+        {
+          "type": "h2",
+          "text": "Common errors"
+        },
+        {
+          "type": "table",
+          "headers": ["HTTP", "Code", "Action"],
+          "rows": [
+            ["401", "INVALID_API_KEY", "Stop retrying and check the key"],
+            ["403", "DEVICE_NOT_AUTHORIZED", "Authorize the device on the key"],
+            ["409", "IDEMPOTENCY_CONFLICT", "Use the original key or an identical body"],
+            ["422", "INVALID_PHONE_NUMBER", "Fix the number to E.164"],
+            ["422", "RECIPIENT_SUPPRESSED", "Respect the recipient's opt-out"],
+            ["429", "RATE_LIMIT_EXCEEDED", "Respect Retry-After"],
+            ["503", "SERVICE_UNAVAILABLE", "Retry with backoff"]
+          ]
+        }
+      ]
+    },
+    "messageStatus": {
+      "title": "Status and message history",
+      "description": "Read the current status, the event timeline and cancel messages before execution.",
+      "blocks": [
+        {
+          "type": "endpoint",
+          "method": "GET",
+          "path": "/sms/:messageId",
+          "summary": "Returns the current message status."
+        },
+        {
+          "type": "code",
+          "lang": "json",
+          "lines": [
+            "{",
+            "  \"messageId\": \"jq_msg_9f1c...\",",
+            "  \"externalId\": \"order-1042\",",
+            "  \"status\": \"DELIVERED\",",
+            "  \"deviceId\": \"jqs_dev_EXAMPLE000000000000\",",
+            "  \"simId\": \"sim_1\",",
+            "  \"segments\": 1,",
+            "  \"createdAt\": \"2026-12-07T15:04:05.000Z\",",
+            "  \"sentAt\": \"2026-12-07T15:04:09.000Z\",",
+            "  \"deliveredAt\": \"2026-12-07T15:04:14.000Z\"",
+            "}"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "States"
+        },
+        {
+          "type": "table",
+          "headers": ["State", "Meaning"],
+          "rows": [
+            ["QUEUED", "Accepted by the API"],
+            ["WAITING_FOR_DEVICE", "Waiting for an available device"],
+            ["RESERVED / ACCEPTED", "Reserved and authorized by the device"],
+            ["SENDING", "Authorized for execution; no longer cancellable"],
+            ["SENT", "Handed to the device radio; does not guarantee delivery"],
+            ["DELIVERED", "Carrier delivery callback"],
+            ["PARTIALLY_SENT / PARTIALLY_DELIVERED", "Mixed per-segment result"],
+            ["FAILED", "The send failed"],
+            ["CANCELLED", "Cancelled before starting"],
+            ["EXPIRED", "Not sent within its validity window"],
+            ["UNKNOWN", "Ambiguous result; never re-sent automatically"]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Ambiguous states",
+          "text": "If the app is interrupted or the result is contradictory, the message stays in UNKNOWN. It requires human review; the backend does not re-send it automatically."
+        },
+        {
+          "type": "h2",
+          "text": "History and events"
+        },
+        {
+          "type": "p",
+          "text": "GET /sms accepts status, deviceId, simId, externalId, from, to, limit (1–100) and cursor filters. The recipient is returned masked. GET /sms/{messageId}/events returns the full timeline."
+        },
+        {
+          "type": "h2",
+          "text": "Cancellation"
+        },
+        {
+          "type": "endpoint",
+          "method": "POST",
+          "path": "/sms/:messageId/cancel",
+          "summary": "Cancels if sending has not started. Responds 409 MESSAGE_NOT_CANCELLABLE once it has."
+        }
+      ]
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "description": "HMAC-SHA256 signed events, retries with backoff and deduplication by eventId.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Configure the webhook URL and secret from the app. JaquiSMS sends each event as a signed JSON POST request. Always verify the signature before applying effects."
+        },
+        {
+          "type": "h2",
+          "text": "Events"
+        },
+        {
+          "type": "table",
+          "headers": ["Event", "When"],
+          "rows": [
+            ["sms.queued", "Message queued"],
+            ["sms.processing", "Waiting for device, reserved or accepted"],
+            ["sms.submitted", "Handed to the device radio"],
+            ["sms.sent", "SENT state"],
+            ["sms.partially_sent", "Partial send"],
+            ["sms.delivered", "DELIVERED state"],
+            ["sms.partially_delivered", "Partial delivery"],
+            ["sms.failed", "Failed send"],
+            ["sms.cancelled", "Cancelled"],
+            ["sms.expired", "Expired without sending"],
+            ["sms.unknown", "Ambiguous result"],
+            ["device.connected / device.disconnected", "Gateway presence"],
+            ["device.paused / device.resumed", "Device administration"],
+            ["usage.limit_reached", "An internal limit was reached"],
+            ["webhook.test", "Manual test from the app"]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Signature"
+        },
+        {
+          "type": "list",
+          "items": [
+            "X-JaquiSMS-Timestamp — epoch in seconds.",
+            "X-JaquiSMS-Event-Id — jqs_evt_...",
+            "X-JaquiSMS-Delivery-Id — jqs_dlv_...",
+            "X-JaquiSMS-Signature — v1=<hex>"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The signed string is timestamp.eventId.deliveryId.rawBody using HMAC-SHA256 with the jqs_whsec_... secret. Compare in constant time and reject clock differences above 300 seconds."
+        },
+        {
+          "type": "code",
+          "lang": "ts",
+          "title": "Verification in Node.js",
+          "lines": [
+            "import { createHmac, timingSafeEqual } from 'node:crypto';",
+            "",
+            "export function verify(opts: {",
+            "  secret: string;",
+            "  rawBody: string;",
+            "  timestamp: string;",
+            "  eventId: string;",
+            "  deliveryId: string;",
+            "  signature: string;",
+            "}) {",
+            "  const ts = Number(opts.timestamp);",
+            "  if (!Number.isInteger(ts)) return false;",
+            "  if (Math.abs(Date.now() / 1000 - ts) > 300) return false;",
+            "",
+            "  const expected = 'v1=' + createHmac('sha256', opts.secret)",
+            "    .update(`${opts.timestamp}.${opts.eventId}.${opts.deliveryId}.${opts.rawBody}`)",
+            "    .digest('hex');",
+            "",
+            "  const a = Buffer.from(expected);",
+            "  const b = Buffer.from(opts.signature);",
+            "  return a.length === b.length && timingSafeEqual(a, b);",
+            "}"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Use the raw body",
+          "text": "Verify the signature over the original bytes. Re-parsing and re-serializing the JSON changes spacing and order and produces invalid signatures."
+        },
+        {
+          "type": "h2",
+          "text": "Retries"
+        },
+        {
+          "type": "p",
+          "text": "Failed deliveries are retried with exponential backoff and jitter (0 s, 30 s, 2 min, 10 min, 30 min, 2 h, 6 h and 24 h). After the last attempt they go to dead letter. Respond 2xx quickly; events are retained for 30 days."
+        },
+        {
+          "type": "h2",
+          "text": "Deduplication and rotation"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Deduplicate by X-JaquiSMS-Event-Id before applying effects.",
+            "Event order is not guaranteed; use occurredAt and the final state.",
+            "The recipient never travels in the event; correlate by messageId or externalId.",
+            "When rotating the secret, accept the new version and remove the old one once the deployment ends."
+          ]
+        }
+      ]
+    },
+    "errors": {
+      "title": "Errors",
+      "description": "problem+json (RFC 9457) format, stable codes and retry rules.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "All errors use application/problem+json. The code field is stable and suitable for client logic; detail is human text and may change."
+        },
+        {
+          "type": "code",
+          "lang": "json",
+          "lines": [
+            "{",
+            "  \"type\": \"urn:jaquisms:error:invalid_phone_number\",",
+            "  \"title\": \"Unprocessable Entity\",",
+            "  \"status\": 422,",
+            "  \"code\": \"INVALID_PHONE_NUMBER\",",
+            "  \"detail\": \"The number is not E.164 compliant for the account country.\",",
+            "  \"requestId\": \"req-7f3a...\",",
+            "  \"path\": \"/api/v1/sms/send\",",
+            "  \"timestamp\": \"2026-12-07T15:04:05.000Z\"",
+            "}"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["HTTP", "Code", "Meaning"],
+          "rows": [
+            ["400", "INVALID_REQUEST", "Invalid body or parameters"],
+            ["401", "INVALID_API_KEY", "Unknown, malformed or revoked key"],
+            ["403", "INSUFFICIENT_SCOPE", "Required scope is missing"],
+            ["403", "DEVICE_NOT_AUTHORIZED", "deviceId outside the allowed list"],
+            ["404", "MESSAGE_NOT_FOUND", "Message not found in the account"],
+            ["409", "IDEMPOTENCY_CONFLICT", "Same key with a different body"],
+            ["409", "MESSAGE_NOT_CANCELLABLE", "Sending has already started"],
+            ["409", "DEVICE_NOT_AVAILABLE", "Device paused or not permitted"],
+            ["422", "INVALID_PHONE_NUMBER", "Invalid or emergency number"],
+            ["422", "INVALID_MESSAGE", "Empty, too long or too many segments"],
+            ["422", "RECIPIENT_SUPPRESSED", "Recipient on the suppression list"],
+            ["429", "RATE_LIMIT_EXCEEDED", "Per-minute limit exceeded"],
+            ["429", "DAILY_LIMIT_EXCEEDED", "Daily segment quota exhausted"],
+            ["429", "QUEUE_CAPACITY_EXCEEDED", "Device pending queue is full"],
+            ["503", "SERVICE_UNAVAILABLE", "Remote sending disabled or queue unavailable"]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Retry rules"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Retry only 429, 503 and network errors, with exponential backoff and jitter.",
+            "Never retry 400, 401, 403, 404, 409 or 422.",
+            "IDEMPOTENCY_CONFLICT is a programming error: do not change the body.",
+            "A message in UNKNOWN is not re-sent automatically.",
+            "Quote requestId in support; it contains no personal data."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": "5xx responses expose no internals",
+          "text": "5xx responses never include stack traces or database errors."
+        }
+      ]
+    },
+    "rateLimits": {
+      "title": "Limits and quotas",
+      "description": "Rate limits per API key, account and IP, plus internal segment quotas per device.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Limits apply per credential over 60-second sliding windows. The first exhausted bucket blocks the request."
+        },
+        {
+          "type": "table",
+          "headers": ["Bucket", "Limit"],
+          "rows": [
+            ["API key", "The key's requestsPerMinute (default 10; configurable 1–6000)"],
+            ["Account", "requestsPerMinute × 10"],
+            ["Key IP", "requestsPerMinute × 4"]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Headers"
+        },
+        {
+          "type": "code",
+          "lang": "http",
+          "lines": [
+            "RateLimit-Limit: 10",
+            "RateLimit-Remaining: 7",
+            "RateLimit-Reset: 38",
+            "Retry-After: 38"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Retry-After only appears in 429 responses. Respect that value before retrying."
+        },
+        {
+          "type": "h2",
+          "text": "Sending quotas"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pending message capacity per device (QUEUE_CAPACITY_EXCEEDED).",
+            "Daily and monthly segment quotas per account, device and API key (DAILY_LIMIT_EXCEEDED).",
+            "Device time windows and country or international policies.",
+            "Usage can be queried at GET /sms/usage and /usage/*."
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "json",
+          "title": "429 response",
+          "lines": [
+            "{",
+            "  \"type\": \"urn:jaquisms:error:rate_limit_exceeded\",",
+            "  \"status\": 429,",
+            "  \"code\": \"RATE_LIMIT_EXCEEDED\",",
+            "  \"detail\": \"The API key request limit was exceeded.\",",
+            "  \"requestId\": \"req-...\",",
+            "  \"path\": \"/api/v1/sms/send\",",
+            "  \"timestamp\": \"...\"",
+            "}"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Do not retry in a loop",
+          "text": "Quota errors are 429 or 422 and require waiting, switching devices or escalating. Retrying immediately only makes it worse."
+        }
+      ]
+    }
+  }
+}

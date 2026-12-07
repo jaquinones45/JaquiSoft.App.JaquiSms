@@ -1,0 +1,114 @@
+{
+  "eyebrow": "Descargas",
+  "title": "Descarga JaquiSMS Gateway",
+  "subtitle": "El APK oficial se publica únicamente desde esta página y desde el dominio de descargas de JaquiSoft.",
+  "app": {
+    "name": "JaquiSMS",
+    "package": "com.jaquisoft.jaquisms",
+    "developer": "JaquiSoft"
+  },
+  "primaryDownload": "Descargar APK",
+  "notReadyTitle": "Publicación pendiente",
+  "notReadyText": "Todavía no existe un APK Release firmado y publicado. Esta página mostrará automáticamente la última versión cuando se publique el manifiesto oficial.",
+  "releaseInfo": {
+    "title": "Información de la versión",
+    "minAndroid": "Versión mínima de Android",
+    "architectures": "Arquitecturas compatibles",
+    "versionCode": "Version code",
+    "checksum": "SHA-256 del APK",
+    "status": "Estado",
+    "publishedAt": "Fecha de publicación",
+    "size": "Tamaño"
+  },
+  "device": {
+    "android": {
+      "title": "Estás en Android",
+      "text": "Descarga el APK y sigue las instrucciones de instalación. Android pedirá autorizar la instalación desde esta fuente."
+    },
+    "desktop": {
+      "title": "Escanea el código para abrir esta página en tu teléfono",
+      "text": "También puedes descargar el APK en el equipo y transferirlo manualmente a un dispositivo Android."
+    },
+    "ios": {
+      "title": "JaquiSMS Gateway requiere Android",
+      "text": "La aplicación no está disponible para iPhone. Puedes consultar la documentación aquí y escanear el código con un dispositivo Android para descargar la app."
+    }
+  },
+  "qr": {
+    "title": "Abrir en el teléfono",
+    "text": "El código abre esta misma página oficial de descarga. No contiene credenciales.",
+    "alt": "Código QR que abre la página oficial de descarga de JaquiSMS"
+  },
+  "install": {
+    "title": "Instalación paso a paso",
+    "subtitle": "Guía para instalar el APK oficial en un dispositivo Android compatible.",
+    "steps": [
+      "Descarga el APK desde esta página oficial.",
+      "Verifica la versión y el checksum SHA-256 cuando esté publicado.",
+      "Abre el archivo descargado desde la notificación o el gestor de archivos.",
+      "Autoriza temporalmente la instalación desde la fuente utilizada (el navegador o el gestor de archivos).",
+      "Instala JaquiSMS y confirma la instalación.",
+      "Abre la aplicación.",
+      "Crea una cuenta o inicia sesión con Google o GitHub si el operador lo tiene configurado.",
+      "Registra el teléfono como dispositivo gateway.",
+      "Concede los permisos necesarios: SMS, estado del teléfono y notificaciones.",
+      "Selecciona la SIM que se usará para enviar.",
+      "Activa el gateway y mantén el teléfono conectado.",
+      "Genera una API Key desde la app para tus integraciones."
+    ],
+    "sourceNote": "Cuando termines, desactiva nuevamente el permiso de instalación desde fuentes externas si ya no lo necesitas.",
+    "playProtectNote": "No desactives Google Play Protect. Si Android muestra una advertencia, verifica el origen del APK antes de continuar."
+  },
+  "permissions": {
+    "title": "Permisos de Android",
+    "items": [
+      {
+        "name": "SEND_SMS",
+        "text": "Enviar los SMS que autorices desde el gateway."
+      },
+      {
+        "name": "READ_PHONE_STATE",
+        "text": "Conocer el estado del teléfono y las líneas disponibles para el gateway."
+      },
+      {
+        "name": "POST_NOTIFICATIONS",
+        "text": "Mostrar el estado del servicio en primer plano y de los envíos."
+      },
+      {
+        "name": "INTERNET y ACCESS_NETWORK_STATE",
+        "text": "Comunicarse con la API y detectar cortes de conectividad."
+      },
+      {
+        "name": "FOREGROUND_SERVICE_DATA_SYNC",
+        "text": "Mantener el gateway activo mientras el usuario lo tenga habilitado."
+      },
+      {
+        "name": "RECEIVE_BOOT_COMPLETED",
+        "text": "Reinicio opcional del gateway tras un reinicio; está deshabilitado por defecto y requiere activación explícita."
+      }
+    ]
+  },
+  "security": {
+    "title": "Verificación y seguridad",
+    "checksumTitle": "Verifica el checksum",
+    "checksumText": "Compara el SHA-256 del archivo descargado con el valor publicado. Si no coincide, elimina el archivo y no lo instales.",
+    "windowsCommand": "Get-FileHash .\\JaquiSMS.apk -Algorithm SHA256",
+    "unixCommand": "sha256sum JaquiSMS.apk",
+    "sourceTitle": "Descarga solo desde el origen oficial",
+    "sourceText": "El APK se sirve desde downloads.jaquisoft.com. No instales copias recibidas por mensajería ni enlaces de terceros.",
+    "signatureNote": "Las actualizaciones deben conservar el mismo certificado de firma y un versionCode superior. La app no implementa instalaciones silenciosas."
+  },
+  "notes": {
+    "title": "Novedades de esta versión"
+  },
+  "warnings": {
+    "withdrawn": "Esta versión fue retirada por seguridad y no está disponible para descarga.",
+    "deprecated": "Esta versión está obsoleta. Usa la última versión estable.",
+    "unavailable": "La aplicación todavía no está disponible para descarga."
+  },
+  "links": {
+    "releases": "Consultar versiones anteriores",
+    "docs": "Leer la documentación de la API",
+    "support": "Ir a soporte"
+  }
+}
