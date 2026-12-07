@@ -35,6 +35,7 @@ manejo de secretos y límites. No sustituye la seguridad del backend ni de la ap
 default-src 'self';
 script-src 'self' 'sha256-+cdOf3QaHL1WIJ58ge08vf5sxqn0zPtTZ3uGcjFyqO0=';
 style-src 'self';
+style-src-attr 'unsafe-inline';
 img-src 'self' data:;
 font-src 'self';
 connect-src 'self' https://downloads.jaquisoft.com;
@@ -42,21 +43,22 @@ manifest-src 'self';
 object-src 'none';
 base-uri 'self';
 form-action 'self';
-frame-ancestors 'none';
-upgrade-insecure-requests
+frame-ancestors 'none'
 ```
 
 - El único script inline permitido es el boot de tema de `index.html`; su hash SHA-256 está
   autorizado. Si el script cambia, **hay que recalcular el hash**.
 - No se permite `unsafe-eval` ni scripts de terceros.
+- `style-src-attr 'unsafe-inline'` permite los atributos `style` que Motion y Radix aplican
+  en tiempo de ejecución; los elementos `<style>` siguen restringidos por `style-src 'self'`.
 - `connect-src` solo admite el dominio de descargas.
 - Las fuentes y los assets se sirven desde el propio origen.
 
-> **Verificación pendiente:** la CSP se definió en Nginx, pero la imagen no se ejecutó
-> localmente (Docker ausente). Radix puede usar atributos `style` para posicionar menús y
-> animar el acordeón. Antes de producción hay que comprobar en el contenedor real que esos
-> estilos no se bloquean; si se bloquean, aplicar una excepción **acotada** (`style-src-attr`)
-> en lugar de habilitar `unsafe-inline` para todo.
+> **HTTPS obligatorio en producción.** Se retiró `upgrade-insecure-requests` porque rompía
+> los entornos de prueba servidos por HTTP (el navegador intentaba cargar los assets por
+> HTTPS y fallaba el certificado). En producción se debe terminar TLS en Coolify/proxy y
+> servir el sitio por HTTPS; las URLs de assets son relativas, por lo que no hay contenido
+> mixto.
 
 ## Validación del manifiesto
 
