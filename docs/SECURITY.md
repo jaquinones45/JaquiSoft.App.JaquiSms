@@ -38,7 +38,7 @@ style-src 'self';
 style-src-attr 'unsafe-inline';
 img-src 'self' data:;
 font-src 'self';
-connect-src 'self' https://downloads.jaquisoft.com;
+connect-src 'self' https://downloads.jaquisoft.com https://*.r2.dev;
 manifest-src 'self';
 object-src 'none';
 base-uri 'self';
@@ -51,7 +51,9 @@ frame-ancestors 'none'
 - No se permite `unsafe-eval` ni scripts de terceros.
 - `style-src-attr 'unsafe-inline'` permite los atributos `style` que Motion y Radix aplican
   en tiempo de ejecución; los elementos `<style>` siguen restringidos por `style-src 'self'`.
-- `connect-src` solo admite el dominio de descargas.
+- `connect-src` admite el dominio de descargas y `https://*.r2.dev`, la URL pública temporal
+  del bucket mientras no exista dominio personalizado (opción B). Cuando se configure
+  `downloads.jaquisoft.com`, eliminar el comodín.
 - Las fuentes y los assets se sirven desde el propio origen.
 
 > **HTTPS obligatorio en producción.** Se retiró `upgrade-insecure-requests` porque rompía

@@ -103,14 +103,14 @@ navegador puede reutilizar la respuesta dentro de la ventana de TanStack Query.
 ## Seguridad
 
 - Solo se aceptan descargas HTTPS desde hosts de `VITE_DOWNLOAD_ALLOWED_HOSTS`
-  (por defecto `downloads.jaquisoft.com`).
+  (por defecto `downloads.jaquisoft.com`; en la opción B, el host `pub-<hash>.r2.dev`).
 - La ruta debe terminar en `.apk`; se rechazan `javascript:`, `data:` y otros esquemas.
 - La UI no ejecuta contenido del manifiesto como HTML.
 - El SHA-256 se muestra para verificación manual; la landing no calcula el hash del APK.
 - El APK publicado debe estar firmado con la clave de release y nunca ser un build `debug`.
 - No se publican keystores, contraseñas ni credenciales R2 en el frontend.
 - Los enlaces externos usan `rel="noreferrer noopener"`.
-- CSP limita `connect-src` al dominio de descargas y `'self'`.
+- CSP limita `connect-src` al dominio de descargas, al host temporal `*.r2.dev` y `'self'`.
 
 ## Publicación de una release (resumen)
 
@@ -130,6 +130,7 @@ Procedimiento completo en [APK_RELEASE_GUIDE.md](APK_RELEASE_GUIDE.md) y
 - No existe APK firmado; el artefacto Android actual es
   `app-prod-release-unsigned.apk` y no debe distribuirse.
 - El bucket `jaquisoft-downloads` y el dominio `downloads.jaquisoft.com` son parte del
-  diseño, no recursos creados.
+  diseño, no recursos creados. Se adoptó la opción B temporal (URL `r2.dev`) para no mover
+  los nameservers de Hostinger; la CSP y las variables de build ya la soportan.
 - Las pruebas E2E cubren manifiesto válido, 404, JSON inválido, error de servidor y modo
   offline mediante intercepción de red; nunca descargan un APK real.

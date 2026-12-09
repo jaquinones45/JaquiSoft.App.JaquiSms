@@ -2,6 +2,11 @@
 
 > **Estado:** documento de diseño. En esta fase **no se creó** ningún bucket, dominio,
 > token ni regla de caché. La ejecución requiere autorización explícita del titular.
+>
+> **Decisión del 7 dic 2026:** se adopta la **opción B temporal**, con el bucket publicado
+> por la URL `r2.dev` y sin dominio personalizado. Motivo: el dominio no está en Cloudflare
+> y delegar solo un subdominio exige plan Business/Enterprise. La opción A
+> (`downloads.jaquisoft.com`) queda como objetivo al migrar la zona a Cloudflare.
 
 ## Objetivo
 
@@ -20,6 +25,43 @@ credenciales y sin acoplar la landing al backend.
 
 > El dominio oficial definido en el prompt y en la configuración es
 > **`downloads.jaquisoft.com`**. Cualquier documento o enlace con otra variante es un error.
+> Mientras se use la opción B, el origen público real es la URL `https://pub-<hash>.r2.dev`
+> que asigna Cloudflare; no se debe inventar ese valor.
+
+## Opción B (temporal): r2.dev sin dominio propio
+
+Mantiene los nameservers en Hostinger y publica el bucket con la URL de desarrollo que
+Cloudflare asigna. Es la única vía soportada sin dominio personalizado.
+
+1. R2 → bucket `jaquisoft-downloads` → **Settings → Public Development URL → Enable**
+   (confirmar escribiendo `allow`).
+2. Copiar la URL resultante, con forma `https://pub-<hash>.r2.dev`. Ese host es el origen
+   público y también el host del manifiesto.
+3. Configurar CORS del bucket igual que en la opción A, con el origen de la landing. R2
+   aplica la política tanto al dominio personalizado como al `r2.dev`.
+4. Compilar la landing con estas tres variables (build args en Coolify):
+
+```env
+VITE_RELEASE_MANIFEST_URL=https://pub-<hash>.r2.dev/jaquisms/latest.json
+VITE_RELEASE_HISTORY_URL=https://pub-<hash>.r2.dev/jaquisms/releases.json
+VITE_DOWNLOAD_ALLOWED_HOSTS=pub-<hash>.r2.dev
+```
+
+5. La CSP de Nginx ya autoriza `connect-src https://*.r2.dev`; no hace falta tocarla.
+
+Limitaciones que hay que asumir mientras dure la opción B:
+
+- `r2.dev` es un endpoint **de desarrollo**: tiene rate limit y no cuenta con caché, WAF ni
+  Bot Management de Cloudflare. No es apto para tráfico alto.
+- La URL es aleatoria y puede regenerarse; si cambia, exige rebuild de la landing.
+- No se puede usar un CNAME de `downloads.jaquisoft.com` hacia `r2.dev`: Cloudflare lo
+  declara una ruta de acceso no soportada.
+- El origen mostrado a los usuarios en la página de descarga será `pub-<hash>.r2.dev`;
+  el texto se interpola desde `VITE_DOWNLOAD_ALLOWED_HOSTS`.
+
+Para pasar a la opción A: migrar la zona a Cloudflare, conectar el dominio personalizado
+al bucket y recompilar con las tres variables apuntando a `downloads.jaquisoft.com`.
+Después, retirar `https://*.r2.dev` de la CSP y deshabilitar la URL de desarrollo.
 
 ## Estructura de objetos
 

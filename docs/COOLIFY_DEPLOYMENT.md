@@ -58,6 +58,45 @@ Si se dejan vacías, el sitio funciona con los valores por defecto del código, 
 con los anteriores. Cambiar una variable exige **rebuild**, porque Vite las incrusta en el
 bundle.
 
+> **Descargas por r2.dev (opción B, vigente).** Mientras no exista dominio personalizado,
+> sustituir las tres variables de release por la URL pública del bucket, con el hash que
+> muestre R2: `VITE_RELEASE_MANIFEST_URL=https://pub-<hash>.r2.dev/jaquisms/latest.json`,
+> `VITE_RELEASE_HISTORY_URL=https://pub-<hash>.r2.dev/jaquisms/releases.json` y
+> `VITE_DOWNLOAD_ALLOWED_HOSTS=pub-<hash>.r2.dev`. La CSP ya permite `https://*.r2.dev`;
+> no hay que tocar Nginx. Requiere rebuild para que el HTML prerenderizado use el host.
+
+### Cómo cargar las variables R2 en Coolify
+
+El APK no se despliega en Coolify: se publica a R2 desde la máquina del titular con
+`publish-r2-release.mjs`. Coolify solo aloja la landing y necesita conocer el host público
+del bucket.
+
+1. Application → **Environment Variables** → **Add**.
+2. Nombre y valor de cada variable de release.
+3. **Build time**: *Available during build* (obligatorio; Vite las incrusta).
+   **Runtime**: *Not available in the container* (no se leen al arrancar).
+4. Guardar y **Deploy**. Un *Restart* no basta: al cambiar una variable de build, Coolify
+   recompila la imagen.
+5. Verificar que el Dockerfile declare los `ARG` correspondientes; ya existen en
+   `Dockerfile` líneas 15-17. Si falta el `ARG`, Coolify recibe la variable pero Docker la
+   descarta y el build usa los valores por defecto de `env.ts`.
+
+En **Developer view** se puede pegar el bloque completo:
+
+```dotenv
+# coolify: runtime=false
+VITE_RELEASE_MANIFEST_URL=https://pub-<hash>.r2.dev/jaquisms/latest.json
+# coolify: runtime=false
+VITE_RELEASE_HISTORY_URL=https://pub-<hash>.r2.dev/jaquisms/releases.json
+# coolify: runtime=false
+VITE_DOWNLOAD_ALLOWED_HOSTS=pub-<hash>.r2.dev
+```
+
+Sustituir `<hash>` por el valor real de R2 antes de guardar; con el marcador el manifiesto
+no responde y la página muestra «no disponible». Estas variables son públicas (quedan en el
+bundle), pero el token de escritura R2 **no** se configura en Coolify: solo lo usa el script
+de publicación en local.
+
 > El host de la API debe unificarse antes de desplegar: la landing usa
 > `api.jaquisms.jaquisoft.com` y el flavor `prod` de Android usa
 > `jaquisms.api.jaquaisoft.com`. Es una discrepancia detectada, no corregida en esta fase.
@@ -95,6 +134,8 @@ Comprobar:
 - Una ruta profunda prerenderizada devuelve su HTML, no un 404.
 - Una ruta inexistente devuelve la página 404 con estado 404.
 - Las cabeceras de seguridad están presentes.
+- El HTML prerenderizado de `/download` contiene el host público real:
+  `curl -s https://jaquisms.jaquisoft.com/download | grep -o 'pub-[a-z0-9]*\.r2\.dev'`.
 - El botón de descarga muestra «no disponible» mientras no exista manifiesto.
 
 ## Rollback
@@ -118,6 +159,7 @@ basta: hay que actualizar el manifiesto en R2 y marcar la versión como `withdra
 - [ ] Recurso Dockerfile con contexto correcto.
 - [ ] Puerto 8080 y health check `/health`.
 - [ ] Variables de build revisadas.
+- [ ] Variables R2 marcadas como build time y con el host `pub-<hash>.r2.dev` real.
 - [ ] Dominio y TLS configurados.
 - [ ] DNS apuntando al servidor (autorizado).
 - [ ] Cabeceras verificadas con `curl`.

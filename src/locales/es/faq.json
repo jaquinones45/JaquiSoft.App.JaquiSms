@@ -57,7 +57,7 @@
     },
     {
       "q": "¿Cómo verifico que el APK es oficial?",
-      "a": "Descárgalo solo desde downloads.jaquisoft.com y compara el SHA-256 publicado con el de tu archivo. Si no coincide, no lo instales."
+      "a": "Descárgalo solo desde la página oficial de descarga de JaquiSMS y compara el SHA-256 publicado con el de tu archivo. Si no coincide, no lo instales."
     },
     {
       "q": "¿Qué permisos necesita Android?",

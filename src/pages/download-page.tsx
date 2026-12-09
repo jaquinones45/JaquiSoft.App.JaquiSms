@@ -16,6 +16,7 @@ import { useLatestRelease } from '@/hooks/useRelease';
 import { pathForLocale } from '@/lib/routes';
 import { track } from '@/services/analytics';
 import { isDownloadable } from '@/schemas/release';
+import { env } from '@/config/env';
 
 export function DownloadPage() {
   const { t } = useTranslation('downloads');
@@ -103,7 +104,7 @@ export function DownloadPage() {
                 <DownloadButton showStatus={false} />
                 <p className="text-xs text-muted-foreground">
                   {isDownloadable(release)
-                    ? t('security.sourceText')
+                    ? t('security.sourceText', { host: env.allowedDownloadHosts[0] })
                     : t('common:release.withdrawnNote')}
                 </p>
               </div>
@@ -163,7 +164,7 @@ export function DownloadPage() {
               <CodeBlock code={t('security.unixCommand')} language="bash" title="macOS / Linux" showCopy />
               <Alert variant="warning">
                 <p className="font-medium text-foreground">{t('security.sourceTitle')}</p>
-                <p>{t('security.sourceText')}</p>
+                <p>{t('security.sourceText', { host: env.allowedDownloadHosts[0] })}</p>
               </Alert>
               <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
                 <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />

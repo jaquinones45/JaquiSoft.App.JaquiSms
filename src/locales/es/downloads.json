@@ -95,7 +95,7 @@
     "windowsCommand": "Get-FileHash .\\JaquiSMS.apk -Algorithm SHA256",
     "unixCommand": "sha256sum JaquiSMS.apk",
     "sourceTitle": "Descarga solo desde el origen oficial",
-    "sourceText": "El APK se sirve desde downloads.jaquisoft.com. No instales copias recibidas por mensajería ni enlaces de terceros.",
+    "sourceText": "El APK se sirve desde {{host}}. No instales copias recibidas por mensajería ni enlaces de terceros.",
     "signatureNote": "Las actualizaciones deben conservar el mismo certificado de firma y un versionCode superior. La app no implementa instalaciones silenciosas."
   },
   "notes": {
