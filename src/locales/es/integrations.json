@@ -116,7 +116,7 @@
           "type": "code",
           "lang": "ts",
           "lines": [
-            "const API_BASE = 'https://api.jaquisms.jaquisoft.com/api/v1';",
+            "const API_BASE = 'https://www.jaquisms.api.jaquisoft.com/api/v1';",
             "",
             "export async function sendSms(input: {",
             "  phoneNumber: string;",
@@ -275,7 +275,7 @@
             "import time",
             "import requests",
             "",
-            "BASE = \"https://api.jaquisms.jaquisoft.com/api/v1\"",
+            "BASE = \"https://www.jaquisms.api.jaquisoft.com/api/v1\"",
             "HEADERS = {\"X-API-Key\": os.environ[\"JAQUISMS_API_KEY\"]}",
             "",
             "response = requests.post(",

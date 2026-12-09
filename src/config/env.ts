@@ -18,7 +18,7 @@ export type Env = z.infer<typeof EnvSchema>;
 const defaults: Env = {
   appName: 'JaquiSMS',
   siteUrl: 'https://jaquisms.jaquisoft.com',
-  apiBaseUrl: 'https://api.jaquisms.jaquisoft.com/api/v1',
+  apiBaseUrl: 'https://www.jaquisms.api.jaquisoft.com/api/v1',
   releaseManifestUrl: 'https://downloads.jaquisoft.com/jaquisms/latest.json',
   releaseHistoryUrl: 'https://downloads.jaquisoft.com/jaquisms/releases.json',
   allowedDownloadHosts: ['downloads.jaquisoft.com'],

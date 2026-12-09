@@ -59,7 +59,7 @@
           "type": "code",
           "lang": "http",
           "title": "Producción",
-          "lines": ["https://api.jaquisms.jaquisoft.com/api/v1"]
+          "lines": ["https://www.jaquisms.api.jaquisoft.com/api/v1"]
         },
         {
           "type": "p",
@@ -150,7 +150,7 @@
           "title": "Solicitud",
           "lines": [
             "curl --request POST \\",
-            "  --url https://api.jaquisms.jaquisoft.com/api/v1/sms/send \\",
+            "  --url https://www.jaquisms.api.jaquisoft.com/api/v1/sms/send \\",
             "  --header \"X-API-Key: jqs_live_EXAMPLE_KEY_REPLACE_ME\" \\",
             "  --header \"Idempotency-Key: first-message-001\" \\",
             "  --header \"Content-Type: application/json\" \\",
@@ -286,7 +286,7 @@
           "title": "Solicitud",
           "lines": [
             "curl --request POST \\",
-            "  --url https://api.jaquisms.jaquisoft.com/api/v1/sms/send \\",
+            "  --url https://www.jaquisms.api.jaquisoft.com/api/v1/sms/send \\",
             "  --header \"X-API-Key: jqs_live_EXAMPLE_KEY_REPLACE_ME\" \\",
             "  --header \"Idempotency-Key: order-1042-welcome\" \\",
             "  --header \"Content-Type: application/json\" \\",

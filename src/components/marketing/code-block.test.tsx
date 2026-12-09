@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { CodeBlock } from '@/components/marketing/code-block';
 import { renderWithProviders } from '@/test/render';
 
-const snippet = `curl -X POST https://api.jaquisms.jaquisoft.com/api/v1/sms/send \\
+const snippet = `curl -X POST https://www.jaquisms.api.jaquisoft.com/api/v1/sms/send \\
   -H "X-API-Key: jsms_test_demo" \\
   -d '{"to":"+573001112233"}'`;
 
